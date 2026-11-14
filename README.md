@@ -1,6 +1,6 @@
 # Md Alamgir Hossain: portfolio
 
-A static portfolio site built with Next.js (App Router, static export) and Tailwind CSS. It builds to plain HTML, CSS and JavaScript in `out/` and deploys free on Vercel, Netlify or GitHub Pages.
+A bilingual (English and German) static portfolio site built with Next.js (App Router, static export) and Tailwind CSS. English pages are at `/`, German pages at `/de/`, and the "English / Deutsch" switch in the header links to the same page in the other language. It builds to plain HTML, CSS and JavaScript in `out/` and deploys free on Vercel, Netlify or GitHub Pages.
 
 ## Setup
 
@@ -16,7 +16,9 @@ npm run preview    # serves out/ locally to check the production build
 ## Folder structure
 
 ```
-app/                         Pages (one folder per URL)
+app/                         Pages (one folder per URL). Each page.tsx is a thin
+                             wrapper that picks the language and renders a view.
+  de/                        The same pages in German
   page.tsx                   Home: hero, about, skills, projects, experience, contact
   projects/                  Project grid with Testing and AI/ML filter
   projects/shoplifting-detection/   Thesis case study
@@ -25,11 +27,14 @@ app/                         Pages (one folder per URL)
   creative/stories/[slug]/   Reading page, one per Markdown file
   globals.css                Colours (light and dark), typography, shared styles
   sitemap.ts, robots.ts      Generated sitemap.xml and robots.txt
+views/                       Page layouts shared by both languages
 components/                  Reusable pieces. You should not need to edit these.
 content/
-  site.ts                    ALL structured content: edit this file
+  site.ts                    ALL structured content, in English and German: edit this file
   stories/*.md               One Markdown file per story
-lib/                         Markdown loading and path helpers
+lib/
+  i18n.ts                    Fixed interface labels (buttons, headings) in both languages
+  meta.ts, stories.ts        Page metadata and Markdown loading
 public/                      Images, CV and other files served as they are
 ```
 
@@ -40,7 +45,7 @@ Search the project for `TODO` to find every placeholder. The main ones, all in `
 | What | Where |
 |---|---|
 | Your domain (for sitemap and social previews) | `site.url` |
-| CV download | Put the PDF at `public/cv.pdf`, set `site.cvUrl` to `'/cv.pdf'` |
+| CV download | Put the PDF at `public/cv.pdf`, set `site.cvUrl` to `'/cv.pdf'`. Optional German CV: `public/cv-de.pdf` and `site.cvUrlDe` |
 | GitHub, YouTube, blog links | `contact.github`, `contact.youtube`, `contact.blog` |
 | Contact form delivery | `contact.formEndpoint` (see below) |
 | Thesis metrics | `thesis.results` |
@@ -50,6 +55,14 @@ Empty values are safe. A link, button or player with an empty value is hidden or
 
 ## Add or change content
 
+Every visible text in `content/site.ts` has an English and a German version:
+
+```ts
+title: { en: 'Test automation for web applications', de: 'Testautomatisierung für Webanwendungen' },
+```
+
+Change both when you edit a text. The fixed labels of the site (navigation, buttons, section headings) are in `lib/i18n.ts`.
+
 ### A project
 
 Add a block to the `projects` list in `content/site.ts`:
@@ -57,10 +70,10 @@ Add a block to the `projects` list in `content/site.ts`:
 ```ts
 {
   slug: 'api-test-suite',
-  title: 'API regression suite',
-  outcome: 'One line on what came out of it.',
+  title: { en: 'API regression suite', de: 'API-Regressionstests' },
+  outcome: { en: 'One line on what came out of it.', de: 'Ein Satz zum Ergebnis.' },
   category: 'testing',            // 'testing' or 'aiml' (drives the filter)
-  tags: ['Postman', 'Newman', 'CI/CD'],
+  tags: { en: ['Postman', 'CI/CD'], de: ['Postman', 'CI/CD'] },
   github: 'https://github.com/you/repo',   // '' hides the link
   demo: '',
   featured: true,                 // true also shows it on the home page
@@ -69,7 +82,7 @@ Add a block to the `projects` list in `content/site.ts`:
 
 ### A story
 
-Add a Markdown file to `content/stories/`. The file name becomes the URL, so `content/stories/my-story.md` is published at `/creative/stories/my-story/`. Start the file with this header:
+Add a Markdown file to `content/stories/`. The file name becomes the URL, so `content/stories/my-story.md` is published at `/creative/stories/my-story/` and `/de/creative/stories/my-story/`. A story is shown in the language it is written in on both versions of the site; only the page around it changes language. Start the file with this header:
 
 ```md
 ---
@@ -94,16 +107,16 @@ Upload it to YouTube or Vimeo, then add an entry to `recitations` or `videos` in
 
 ```ts
 {
-  title: 'Title of the piece',
-  author: 'Name of the poet',
-  language: 'Bengali',
+  title: { en: 'Title of the piece', de: 'Titel des Stücks' },
+  author: { en: 'Name of the poet', de: 'Name des Dichters' },
+  language: { en: 'Bengali', de: 'Bengalisch' },
   duration: '3:42',
   embed: { provider: 'youtube', id: 'VIDEO_ID' },   // the part after v= in the URL
   transcriptUrl: '',   // optional link to the text
 },
 ```
 
-For videos use `tools: 'What you made it with'` and `captions: true` if the video has captions. Players load only when a visitor presses play.
+For videos use `tools: { en: 'What you made it with', de: 'Womit es erstellt wurde' }` and `captions: true` if the video has captions. Players load only when a visitor presses play.
 
 ### Skills, experience, education
 

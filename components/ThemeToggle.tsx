@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useLocale } from './useLocale';
 
 export default function ThemeToggle() {
+  const { t } = useLocale();
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
@@ -24,8 +26,8 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-line text-ink transition-colors hover:border-gold"
+      aria-label={dark ? t.themeLight : t.themeDark}
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-line text-ink transition-colors hover:border-gold"
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
         {dark ? (

@@ -1,28 +1,11 @@
-import type { Metadata } from 'next';
-import { projects } from '@/content/site';
-import PageHeader from '@/components/PageHeader';
-import ProjectGrid from '@/components/ProjectGrid';
-import { Rule } from '@/components/Section';
+import ProjectsView from '@/views/ProjectsView';
+import { pageMeta } from '@/lib/meta';
+import { ui } from '@/lib/i18n';
 
-export const metadata: Metadata = {
-  title: 'Projects',
-  description: 'Testing and AI/ML projects by Md Alamgir Hossain: real-time shoplifting detection, test automation with Playwright and Selenium, and published research.',
-  alternates: { canonical: '/projects/' },
-  openGraph: { url: '/projects/', title: 'Projects' },
-};
+const L = 'en' as const;
 
-export default function ProjectsPage() {
-  return (
-    <>
-      <PageHeader title="Projects">
-        <p>Work from both sides of my profile. Filter by discipline to see what is relevant to you.</p>
-      </PageHeader>
-      <div className="container-page pt-12">
-        <Rule />
-        <div className="pt-12">
-          <ProjectGrid projects={projects} />
-        </div>
-      </div>
-    </>
-  );
+export const metadata = pageMeta(L, '/projects/', { title: ui[L].meta.projects, description: ui[L].meta.projectsDesc });
+
+export default function Page() {
+  return <ProjectsView locale={L} />;
 }

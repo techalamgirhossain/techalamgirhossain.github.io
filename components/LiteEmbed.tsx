@@ -1,26 +1,28 @@
 'use client';
 
 import { useState } from 'react';
-import type { Embed } from '@/content/site';
+import type { Embed, Locale } from '@/content/site';
+import { ui } from '@/lib/i18n';
 
 /**
  * Lazy video/audio player. Nothing from YouTube or Vimeo is loaded until the
  * visitor presses play, which keeps the page fast and private.
  */
-export default function LiteEmbed({ embed, title }: { embed: Embed; title: string }) {
+export default function LiteEmbed({ embed, title, locale }: { embed: Embed; title: string; locale: Locale }) {
+  const t = ui[locale];
   const [playing, setPlaying] = useState(false);
 
   if (!embed.id) {
     return (
       <div className="flex aspect-video items-center justify-center border border-dashed border-line bg-bg px-4 text-center text-muted">
-        Recording to be added
+        {t.recordingToAdd}
       </div>
     );
   }
 
   const src =
     embed.provider === 'youtube'
-      ? `https://www.youtube-nocookie.com/embed/${embed.id}?autoplay=1&rel=0`
+      ? `https://www.youtube-nocookie.com/embed/${embed.id}?autoplay=1&rel=0&hl=${locale}&cc_lang_pref=${locale}`
       : `https://player.vimeo.com/video/${embed.id}?autoplay=1`;
 
   if (playing) {
@@ -42,7 +44,7 @@ export default function LiteEmbed({ embed, title }: { embed: Embed; title: strin
       type="button"
       onClick={() => setPlaying(true)}
       className="group relative block aspect-video w-full overflow-hidden bg-ink"
-      aria-label={`Play: ${title}`}
+      aria-label={`${t.play}: ${title}`}
     >
       {embed.provider === 'youtube' ? (
         // eslint-disable-next-line @next/next/no-img-element

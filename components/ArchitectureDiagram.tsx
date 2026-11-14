@@ -1,3 +1,6 @@
+import type { Locale } from '@/content/site';
+import { ui } from '@/lib/i18n';
+
 /**
  * Architecture of the thesis system, drawn with HTML and CSS so it reflows:
  * a column on phones, a row on wide screens, and readable by screen readers.
@@ -28,23 +31,18 @@ function Block({ title, items, emphasis = false }: { title: string; items: strin
   );
 }
 
-export default function ArchitectureDiagram() {
+export default function ArchitectureDiagram({ locale }: { locale: Locale }) {
+  const a = ui[locale].arch;
   return (
     <figure>
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch" role="group" aria-label="System architecture, from cameras to alert">
-        <Block title="Store cameras" items={['Live surveillance video', 'Frames decoded with OpenCV']} />
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch" role="group" aria-label={a.label}>
+        <Block title={a.cameras} items={a.camerasItems} />
         <Arrow />
-        <Block
-          emphasis
-          title="Edge device"
-          items={['Person detection (YOLO)', 'Tracking (DeepSORT)', 'Behaviour recognition (3D-CNN)', 'Optimised for real-time inference']}
-        />
+        <Block emphasis title={a.edge} items={a.edgeItems} />
         <Arrow />
-        <Block title="Store staff" items={['Real-time alert when behaviour looks suspicious']} />
+        <Block title={a.staff} items={a.staffItems} />
       </div>
-      <figcaption className="mt-4 text-base text-muted">
-        Inference runs on an edge device close to the cameras, so an alert can reach staff while the person is still in the store.
-      </figcaption>
+      <figcaption className="mt-4 text-base text-muted">{a.caption}</figcaption>
     </figure>
   );
 }

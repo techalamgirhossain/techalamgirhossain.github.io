@@ -9,23 +9,15 @@ import { site } from '@/content/site';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import RevealObserver from '@/components/RevealObserver';
+import SkipLink from '@/components/SkipLink';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.role}`,
+    default: `${site.name} | ${site.role.en}`,
     template: `%s | ${site.name}`,
   },
-  description: site.description,
-  alternates: { canonical: '/' },
-  openGraph: {
-    type: 'website',
-    siteName: site.name,
-    title: `${site.name} | ${site.role}`,
-    description: site.description,
-    url: '/',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: `${site.name}, ${site.role}` }],
-  },
+  description: site.description.en,
   twitter: { card: 'summary_large_image' },
 };
 
@@ -37,24 +29,20 @@ export const viewport: Viewport = {
 };
 
 /**
- * Runs before first paint: applies the saved theme, or the visitor's system
- * setting if they have not chosen one, and marks the page as JS-enabled.
+ * Runs before first paint: sets the page language from the URL (/de/ is
+ * German), applies the saved theme or the visitor's system setting, and marks
+ * the page as JS-enabled.
  */
-const themeScript = `(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.classList.toggle('dark',d);}catch(e){}})();`;
+const headScript = `(function(){var r=document.documentElement;r.classList.add('js');if(/(^|\\/)de(\\/|$)/.test(location.pathname))r.lang='de';try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.classList.toggle('dark',d);}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
       <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-4 focus:py-2 focus:text-royal"
-        >
-          Skip to content
-        </a>
+        <SkipLink />
         <Header />
         <main id="main">{children}</main>
         <Footer />

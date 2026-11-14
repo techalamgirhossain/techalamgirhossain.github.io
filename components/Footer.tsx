@@ -1,7 +1,11 @@
+'use client';
+
 import { contact, site } from '@/content/site';
 import { socialLinks } from './social';
+import { useLocale } from './useLocale';
 
 export default function Footer() {
+  const { locale, t } = useLocale();
   const links = socialLinks();
   return (
     <footer className="mt-24 border-t border-line">
@@ -9,12 +13,12 @@ export default function Footer() {
         <p>
           <span className="font-display text-xl text-ink">{site.name}</span>
           <br />
-          {site.role}, {site.location}
+          {site.role[locale]}, {site.location[locale]}
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           <li>
             <a className="link" href={`mailto:${contact.email}`}>
-              Email
+              {t.email}
             </a>
           </li>
           {links.map((l) => (

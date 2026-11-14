@@ -1,14 +1,16 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { contact } from '@/content/site';
+import { contact, type Locale } from '@/content/site';
+import { ui } from '@/lib/i18n';
 
 type Status = 'idle' | 'sending' | 'sent' | 'mail' | 'error';
 
 const field =
   'mt-1 block w-full rounded-sm border border-muted/60 bg-surface px-3 py-2.5 text-ink placeholder:text-muted focus:border-royal';
 
-export default function ContactForm() {
+export default function ContactForm({ locale }: { locale: Locale }) {
+  const f = ui[locale].form;
   const [status, setStatus] = useState<Status>('idle');
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -21,7 +23,7 @@ export default function ContactForm() {
 
     // No form service configured: hand the message to the visitor's email app.
     if (!contact.formEndpoint) {
-      const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+      const subject = encodeURIComponent(`${f.subject} ${name}`);
       const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
       window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
       setStatus('mail');
@@ -47,27 +49,27 @@ export default function ContactForm() {
     <form onSubmit={onSubmit} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          Your name
+          {f.name}
           <input className={field} type="text" name="name" autoComplete="name" required />
         </label>
         <label className="block">
-          Your email
+          {f.email}
           <input className={field} type="email" name="email" autoComplete="email" required />
         </label>
       </div>
       <label className="block">
-        Message
+        {f.message}
         <textarea className={field} name="message" rows={5} required />
       </label>
       <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending message' : 'Send message'}
+        {status === 'sending' ? f.sending : f.send}
       </button>
       <p role="status" className="min-h-[1.65em] text-muted">
-        {status === 'sent' && 'Message sent. I will reply by email.'}
-        {status === 'mail' && 'Your email app should now be open with the message filled in. Press send there to finish.'}
+        {status === 'sent' && f.sent}
+        {status === 'mail' && f.mail}
         {status === 'error' && (
           <>
-            The message could not be sent. Email me directly at{' '}
+            {f.error}{' '}
             <a className="link" href={`mailto:${contact.email}`}>
               {contact.email}
             </a>
