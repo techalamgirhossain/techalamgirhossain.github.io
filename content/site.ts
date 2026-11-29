@@ -152,6 +152,7 @@ export const hero = {
       'ISTQB-zertifiziert, erfahren in manuellen, API- und automatisierten Tests mit Playwright und Selenium, mit einer Veröffentlichung auf einer IEEE-Konferenz.',
     ],
   },
+  // Shown as a list under the hero. A fact can have a linked title (see Publication).
   facts: [
     {
       label: { en: 'Certification', de: 'Zertifizierung' },
@@ -167,6 +168,9 @@ export const hero = {
     {
       label: { en: 'Publication', de: 'Veröffentlichung' },
       value: { en: 'IEEE ICAIBD 2021', de: 'IEEE ICAIBD 2021' },
+      // Optional: a linked title shown before the value. Paper titles stay in English.
+      title: 'Movement Stimulation through Social Media: The Tweeted Perspective and Road Safety Movement in Bangladesh',
+      href: 'https://ieeexplore.ieee.org/document/9459042',
     },
     {
       label: { en: 'Languages', de: 'Sprachen' },
@@ -446,7 +450,7 @@ export const projects: Project[] = [
       de: ['Datenanalyse', 'Soziale Medien', 'IEEE-Veröffentlichung'],
     },
     github: '', // TODO
-    demo: 'https://doi.org/10.1109/ICAIBD51990.2021.9459042',
+    demo: 'https://ieeexplore.ieee.org/document/9459042',
     featured: true,
   },
   {
@@ -507,7 +511,7 @@ export const research = {
         en: 'Based on my bachelor’s thesis on the correlation between Twitter activity and newspaper coverage during a social movement.',
         de: 'Basiert auf meiner Bachelorarbeit über den Zusammenhang zwischen Twitter-Aktivität und Zeitungsberichterstattung während einer sozialen Bewegung.',
       },
-      url: 'https://doi.org/10.1109/ICAIBD51990.2021.9459042',
+      url: 'https://ieeexplore.ieee.org/document/9459042',
     },
   ],
 };

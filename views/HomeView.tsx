@@ -12,6 +12,7 @@ import {
   skills,
   thesis,
   videos,
+  type Loc,
   type Locale,
 } from '@/content/site';
 import { getStoryMetas } from '@/lib/stories';
@@ -113,11 +114,22 @@ export default function HomeView({ locale }: { locale: Locale }) {
           </figure>
         </div>
 
-        <dl className="mt-14 grid gap-x-8 gap-y-6 border-y border-line py-8 sm:grid-cols-2 lg:grid-cols-4">
-          {hero.facts.map((f) => (
-            <div key={f.label.en}>
+        <dl className="mt-14 divide-y divide-line border-y border-line">
+          {hero.facts.map((f: { label: Loc; value: Loc; title?: string; href?: string }) => (
+            <div key={f.label.en} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
               <dt className="label">{f.label[locale]}</dt>
-              <dd className="mt-1 text-ink">{f.value[locale]}</dd>
+              <dd className="text-ink">
+                {f.title && f.href ? (
+                  <>
+                    <a href={f.href} className="link" rel="noopener" lang="en">
+                      {f.title}
+                    </a>{' '}
+                    <span className="whitespace-nowrap text-muted">({f.value[locale]})</span>
+                  </>
+                ) : (
+                  f.value[locale]
+                )}
+              </dd>
             </div>
           ))}
         </dl>
