@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 /*
- * Colour tokens. Royal blue carries links, buttons and focus; gold is used for
- * rules, frames and small labels. Values are "R G B" so Tailwind can add alpha.
+ * Colour tokens. Royal blue carries links, buttons and focus; the lighter steel
+ * blue accent (still named "gold" in the code) is used for rules, frames and
+ * small labels. Values are "R G B" so Tailwind can add alpha.
  */
 :root {
   --bg: 247 247 246; /* porcelain */
@@ -14,8 +15,8 @@
   --line: 222 223 228;
   --royal: 47 66 128; /* muted royal blue: links and accents */
   --btn: 47 66 128; /* solid button background */
-  --gold: 179 138 46; /* decorative only */
-  --gold-text: 122 90 15; /* gold that passes AA as text */
+  --gold: 86 140 196; /* steel blue accent, decorative only */
+  --gold-text: 42 98 158; /* accent that passes AA as text */
   color-scheme: light;
 }
 
@@ -27,8 +28,8 @@
   --line: 48 52 66;
   --royal: 170 184 228;
   --btn: 62 80 148;
-  --gold: 216 181 105;
-  --gold-text: 226 194 126;
+  --gold: 125 170 222;
+  --gold-text: 160 196 238;
   color-scheme: dark;
 }
 

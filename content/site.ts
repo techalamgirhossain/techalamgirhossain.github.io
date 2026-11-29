@@ -98,7 +98,7 @@ export const site = {
   name: 'Md Alamgir Hossain',
   shortName: 'Alamgir Hossain',
   role: {
-    en: 'Software tester and computer vision researcher',
+    en: 'Software Tester and Computer Vision Researcher',
     de: 'Softwaretester und Computer-Vision-Forscher',
   },
   // Live address. Change it if you move to a custom domain. Used for the
@@ -139,8 +139,8 @@ export const contact = {
 
 export const hero = {
   availability: {
-    en: 'Essen, Germany. Available from January 2027.',
-    de: 'Essen. Verfügbar ab Januar 2027.',
+    en: 'Essen, Germany. Available (Full-Time) from February 2027.',
+    de: 'Essen, Deutschland. Verfügbar (Vollzeit) ab Februar 2027.',
   },
   summary: {
     en: [
@@ -164,8 +164,8 @@ export const hero = {
     {
       label: { en: 'Thesis', de: 'Masterarbeit' },
       value: {
-        en: 'Real-time shoplifting detection with YOLO, DeepSORT and 3D-CNNs',
-        de: 'Ladendiebstahlerkennung in Echtzeit mit YOLO, DeepSORT und 3D-CNNs',
+        en: 'Artificial Intelligence-Based Retail Theft Detection through Multi-Object Tracking and Deep Learning-Based Human Behavior Recognition Using 3D Convolutional Neural Networks',
+        de: 'KI-basierte Erkennung von Diebstahl im Einzelhandel durch Multi-Object-Tracking und Deep-Learning-basierte Erkennung menschlichen Verhaltens mit 3D-Convolutional-Neural-Networks',
       },
     },
     {
@@ -208,15 +208,15 @@ export const about = {
     {
       label: { en: 'Location', de: 'Standort' },
       value: {
-        en: 'Essen and the Ruhr area, remote or hybrid across Germany',
-        de: 'Essen und Ruhrgebiet, remote oder hybrid in ganz Deutschland',
+        en: 'Germany-wide',
+        de: 'Deutschlandweit',
       },
     },
     {
       label: { en: 'Availability', de: 'Verfügbarkeit' },
       value: {
-        en: 'Full-time from January 2027, after completing my master’s degree',
-        de: 'Vollzeit ab Januar 2027, nach Abschluss meines Masterstudiums',
+        en: 'Full-time from February 2027, after completing my master’s degree',
+        de: 'Vollzeit ab Februar 2027, nach Abschluss meines Masterstudiums',
       },
     },
     {
@@ -311,8 +311,8 @@ export const skills = {
 export const thesis = {
   slug: 'shoplifting-detection',
   title: {
-    en: 'Real-time shoplifting detection with computer vision',
-    de: 'Ladendiebstahlerkennung in Echtzeit mit Computer Vision',
+    en: 'Artificial Intelligence-Based Retail Theft Detection through Multi-Object Tracking and Deep Learning-Based Human Behavior Recognition Using 3D Convolutional Neural Networks',
+    de: 'KI-basierte Erkennung von Diebstahl im Einzelhandel durch Multi-Object-Tracking und Deep-Learning-basierte Erkennung menschlichen Verhaltens mit 3D-Convolutional-Neural-Networks',
   },
   kicker: {
     en: 'Master’s thesis with Backpunkt Management IT Solutions',
@@ -522,7 +522,7 @@ export const experience: TimelineItem[] = [
   {
     period: { en: 'Aug 2026 to present', de: 'Aug. 2026 bis heute' },
     title: {
-      en: 'Master’s thesis researcher, computer vision and machine learning',
+      en: 'Master’s Thesis Researcher, Computer Vision and Machine Learning',
       de: 'Masterand, Computer Vision und Machine Learning',
     },
     place: 'Backpunkt Management IT Solutions',
@@ -542,7 +542,7 @@ export const experience: TimelineItem[] = [
   },
   {
     period: { en: 'Feb 2026 to Jul 2026', de: 'Feb. 2026 bis Juli 2026' },
-    title: { en: 'QA intern', de: 'QA-Praktikant' },
+    title: { en: 'QA Intern', de: 'QA-Praktikant' },
     place: 'Backpunkt Management IT Solutions',
     location: { en: 'Mülheim an der Ruhr, Germany', de: 'Mülheim an der Ruhr, Deutschland' },
     points: {
@@ -560,7 +560,7 @@ export const experience: TimelineItem[] = [
   },
   {
     period: { en: 'Jan 2022 to Jan 2026', de: 'Jan. 2022 bis Jan. 2026' },
-    title: { en: 'Working student, intralogistics', de: 'Werkstudent, Intralogistik' },
+    title: { en: 'Working Student, Intralogistics', de: 'Werkstudent, Intralogistik' },
     place: 'Mülheimer Handel Haustechnik GmbH & Co. KG',
     location: { en: 'Mülheim an der Ruhr, Germany', de: 'Mülheim an der Ruhr, Deutschland' },
     points: {
@@ -570,7 +570,7 @@ export const experience: TimelineItem[] = [
   },
   {
     period: { en: 'Jan 2021 to Dec 2021', de: 'Jan. 2021 bis Dez. 2021' },
-    title: { en: 'Working student, goods logistics', de: 'Werkstudent, Warenlogistik' },
+    title: { en: 'Working Student, Goods Logistics', de: 'Werkstudent, Warenlogistik' },
     place: 'Ballsportdirekt.de GmbH & Co. KG',
     location: { en: 'Kamp-Lintfort, Germany', de: 'Kamp-Lintfort, Deutschland' },
     points: {
@@ -580,7 +580,7 @@ export const experience: TimelineItem[] = [
   },
   {
     period: { en: 'Jan 2019 to Mar 2020', de: 'Jan. 2019 bis März 2020' },
-    title: { en: 'Software engineer (QA)', de: 'Software Engineer (QA)' },
+    title: { en: 'Software Engineer (QA)', de: 'Software Engineer (QA)' },
     place: 'Luminous Labs',
     location: { en: 'Dhaka, Bangladesh', de: 'Dhaka, Bangladesch' },
     points: {
@@ -634,7 +634,7 @@ export const education: TimelineItem[] = [
 export const certifications = [
   'ISTQB Certified Tester, Foundation Level (CTFL 4.0)',
   'Agile Testing',
-  'telc Deutsch B1',
+  'telc Deutsch B1 (Zertifikat Deutsch)',
 ];
 
 /* ---------------------------------------------------------------- creative */

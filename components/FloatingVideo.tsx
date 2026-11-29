@@ -7,9 +7,14 @@ import LiteEmbed from './LiteEmbed';
 
 const storageKey = (slug: string) => `floating-video-closed:${slug}`;
 
+/** Centred on the screen on phones; top right, below the header, on larger screens. */
+const POSITION =
+  'left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:left-auto md:right-4 md:top-20 md:translate-x-0 md:translate-y-0';
+
 /**
- * A small video player that floats in the bottom corner of the home page, so
- * visitors see the featured video as soon as they arrive. It shows only the
+ * A small video player that floats over the home page (top right on larger
+ * screens, centred on phones), so visitors see the featured video as soon as
+ * they arrive. It shows only the
  * video, grows a little when played, and can be closed (it then stays closed
  * for the rest of the visit). While the full version of the same video is on
  * screen further down the page, the floating copy steps aside.
@@ -54,9 +59,9 @@ export default function FloatingVideo({ video, locale }: { video: Video; locale:
   return (
     <aside
       aria-label={`${t.videoLabel}: ${video.title[locale]}`}
-      className={`fixed bottom-4 right-4 z-30 border border-gold bg-black shadow-2xl transition-all duration-500 ${
-        playing ? 'w-[calc(100vw-2rem)] sm:w-[28rem]' : 'w-52 sm:w-72'
-      } ${hidden ? 'pointer-events-none invisible translate-y-4 opacity-0' : 'translate-y-0 opacity-100'}`}
+      className={`fixed z-30 border border-gold bg-black shadow-2xl transition-all duration-500 ${POSITION} ${
+        playing ? 'w-[calc(100vw-2rem)] md:w-[28rem]' : 'w-72'
+      } ${hidden ? 'pointer-events-none invisible scale-95 opacity-0' : 'scale-100 opacity-100'}`}
     >
       <LiteEmbed
         embed={video.embed}

@@ -70,7 +70,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div>
             <p className="label text-xl">{hero.availability[locale]}</p>
-            <h1 id="hero-title" className="mt-3 text-[clamp(3rem,9vw,6.25rem)] leading-[0.95] tracking-tight text-ink">
+            <h1 id="hero-title" className="mt-3 text-[clamp(2.5rem,7vw,5.25rem)] uppercase leading-[0.98] tracking-[0.02em] text-ink">
               {site.name}
             </h1>
             <p className="mt-5 font-display text-[clamp(1.6rem,3.6vw,2.4rem)] leading-tight text-muted">{site.role[locale]}</p>
@@ -170,7 +170,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <Section id="projects" title={t.projects}>
         <article className="gilt p-6 sm:p-9">
           <p className="label">{thesis.kicker[locale]}</p>
-          <h3 className="mt-1 text-[clamp(2rem,4.5vw,3rem)] text-ink">{thesis.title[locale]}</h3>
+          <h3 className="mt-1 text-[clamp(1.6rem,3vw,2.25rem)] text-ink">{thesis.title[locale]}</h3>
           <p className="mt-4 max-w-[66ch] text-lg">{thesis.summary[locale]}</p>
           <ol className="mt-6 flex flex-wrap gap-x-2 gap-y-2" aria-label={t.pipelineStages}>
             {thesis.pipeline.map((stage, i) => (

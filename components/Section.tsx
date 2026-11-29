@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-/** Thin rule with a gold lozenge, used between sections. */
+/** Thin rule with an accent lozenge, used between sections. */
 export function Rule() {
   return (
     <div className="flex items-center gap-3" aria-hidden="true">
