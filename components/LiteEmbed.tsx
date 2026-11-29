@@ -3,10 +3,12 @@
 import { useState } from 'react';
 import type { Embed, Locale } from '@/content/site';
 import { ui } from '@/lib/i18n';
+import { asset } from '@/lib/paths';
 
 /**
  * Lazy video/audio player. Nothing from YouTube or Vimeo is loaded until the
- * visitor presses play, which keeps the page fast and private.
+ * visitor presses play, which keeps the page fast and private. Videos stored
+ * on this site ('file') also load only when the visitor presses play.
  */
 export default function LiteEmbed({ embed, title, locale }: { embed: Embed; title: string; locale: Locale }) {
   const t = ui[locale];
@@ -20,10 +22,33 @@ export default function LiteEmbed({ embed, title, locale }: { embed: Embed; titl
     );
   }
 
+  const isFile = embed.provider === 'file';
   const src =
     embed.provider === 'youtube'
       ? `https://www.youtube-nocookie.com/embed/${embed.id}?autoplay=1&rel=0&hl=${locale}&cc_lang_pref=${locale}`
-      : `https://player.vimeo.com/video/${embed.id}?autoplay=1`;
+      : embed.provider === 'vimeo'
+        ? `https://player.vimeo.com/video/${embed.id}?autoplay=1`
+        : asset(embed.id);
+  const poster =
+    embed.provider === 'youtube' ? `https://i.ytimg.com/vi/${embed.id}/hqdefault.jpg` : isFile && embed.poster ? asset(embed.poster) : '';
+
+  if (playing && isFile) {
+    return (
+      <div className="aspect-video bg-black">
+        <video
+          className="h-full w-full"
+          src={src}
+          poster={poster || undefined}
+          title={title}
+          aria-label={title}
+          controls
+          autoPlay
+          playsInline
+          preload="auto"
+        />
+      </div>
+    );
+  }
 
   if (playing) {
     return (
@@ -46,15 +71,15 @@ export default function LiteEmbed({ embed, title, locale }: { embed: Embed; titl
       className="group relative block aspect-video w-full overflow-hidden bg-ink"
       aria-label={`${t.play}: ${title}`}
     >
-      {embed.provider === 'youtube' ? (
+      {poster ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={`https://i.ytimg.com/vi/${embed.id}/hqdefault.jpg`}
+          src={poster}
           alt=""
           loading="lazy"
           decoding="async"
-          width={480}
-          height={360}
+          width={isFile ? 1280 : 480}
+          height={isFile ? 720 : 360}
           className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
         />
       ) : null}

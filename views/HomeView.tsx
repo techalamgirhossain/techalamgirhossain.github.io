@@ -11,6 +11,7 @@ import {
   site,
   skills,
   thesis,
+  videos,
   type Locale,
 } from '@/content/site';
 import { getStoryMetas } from '@/lib/stories';
@@ -19,6 +20,7 @@ import { lp, ui } from '@/lib/i18n';
 import Section from '@/components/Section';
 import ProjectCard from '@/components/ProjectCard';
 import StoryCard from '@/components/StoryCard';
+import VideoFeature from '@/components/VideoFeature';
 import Timeline from '@/components/Timeline';
 import ContactForm from '@/components/ContactForm';
 import { socialLinks } from '@/components/social';
@@ -52,6 +54,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
   const t = ui[locale];
   const stories = getStoryMetas();
   const featuredStory = stories.find((s) => s.featured) ?? stories[0];
+  const featuredVideo = videos.find((v) => v.featured);
   const homeProjects = projects.filter((p) => p.featured && p.slug !== thesis.slug);
   const socials = socialLinks();
   const cv = locale === 'de' ? site.cvUrlDe || site.cvUrl : site.cvUrl;
@@ -198,25 +201,34 @@ export default function HomeView({ locale }: { locale: Locale }) {
             {t.seeAllProjects}
           </Link>
         </p>
+      </Section>
 
-        {/* Creative teaser: one piece, kept small. */}
-        {featuredStory ? (
-          <aside aria-labelledby="creative-teaser-title" className="mt-16 border-t border-line pt-10">
-            <h3 id="creative-teaser-title" className="text-3xl text-ink">
-              {t.beyondCode}
-            </h3>
-            <p className="mt-2 max-w-[62ch] text-muted">{creative.intro[locale][0]}</p>
-            <div className="mt-6">
+      {/* ------------------------------------------- creative: beyond the code */}
+      {featuredVideo || featuredStory ? (
+        <Section id="creative" title={t.beyondCode}>
+          <p className="max-w-[62ch] text-lg text-muted">{creative.intro[locale][0]}</p>
+          {featuredVideo ? (
+            <div className="mt-8">
+              <VideoFeature video={featuredVideo} locale={locale} />
+              <p className="mt-6">
+                <Link href={lp(locale, `/creative/#${featuredVideo.slug}`)} className="link font-semibold">
+                  {t.allVideos}
+                </Link>
+              </p>
+            </div>
+          ) : null}
+          {featuredStory ? (
+            <div className="mt-12">
               <StoryCard story={featuredStory} locale={locale} compact />
             </div>
-            <p className="mt-6">
-              <Link href={lp(locale, '/creative/')} className="link font-semibold">
-                {t.creativeLink}
-              </Link>
-            </p>
-          </aside>
-        ) : null}
-      </Section>
+          ) : null}
+          <p className="mt-6">
+            <Link href={lp(locale, '/creative/')} className="link font-semibold">
+              {t.creativeLink}
+            </Link>
+          </p>
+        </Section>
+      ) : null}
 
       {/* ------------------------------------------------------ experience */}
       <Section id="experience" title={t.experience}>

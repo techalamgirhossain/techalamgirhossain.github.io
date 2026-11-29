@@ -6,6 +6,7 @@ import type { StoryMeta } from '@/lib/stories';
 import { ui } from '@/lib/i18n';
 import LiteEmbed from './LiteEmbed';
 import StoryCard from './StoryCard';
+import VideoFeature from './VideoFeature';
 
 const TAB_IDS = ['stories', 'recitations', 'videos'] as const;
 type TabId = (typeof TAB_IDS)[number];
@@ -26,11 +27,16 @@ export default function CreativeTabs({ stories, recitations, videos, locale }: P
   const [tab, setTab] = useState<TabId>('stories');
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  // Allow links such as /creative/#recitations to open a specific tab.
+  // Allow links such as /creative/#recitations to open a specific tab, and
+  // links such as /creative/#the-lonely-guitar to open a specific video.
   useEffect(() => {
-    const fromHash = window.location.hash.replace('#', '');
+    const fromHash = decodeURIComponent(window.location.hash.replace('#', ''));
     if ((TAB_IDS as readonly string[]).includes(fromHash)) setTab(fromHash as TabId);
-  }, []);
+    else if (videos.some((v) => v.slug === fromHash)) {
+      setTab('videos');
+      requestAnimationFrame(() => document.getElementById(fromHash)?.scrollIntoView());
+    }
+  }, [videos]);
 
   function select(id: TabId) {
     setTab(id);
@@ -124,21 +130,11 @@ export default function CreativeTabs({ stories, recitations, videos, locale }: P
         {videos.length === 0 ? (
           <Empty>{t.noVideos}</Empty>
         ) : (
-          <ul className="grid gap-8 md:grid-cols-2">
+          <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2">
             {videos.map((v) => (
-              <li key={v.title.en}>
-                <LiteEmbed embed={v.embed} title={v.title[locale]} locale={locale} />
-                <h3 className="mt-4 text-3xl text-ink">
-                  {v.title[locale]}
-                  {v.sample ? <span className="label ml-2">{t.sample}</span> : null}
-                </h3>
-                <p className="text-muted">
-                  {v.duration}
-                  {v.captions ? t.captions : ''}
-                </p>
-                <p className="mt-2">
-                  <span className="font-semibold">{t.madeWith}</span> {v.tools[locale]}
-                </p>
+              // A video with text underneath gets the full width.
+              <li key={v.slug} className={v.description ? 'md:col-span-2' : undefined}>
+                <VideoFeature video={v} locale={locale} />
               </li>
             ))}
           </ul>

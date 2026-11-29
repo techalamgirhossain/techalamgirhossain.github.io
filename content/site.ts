@@ -42,9 +42,16 @@ export interface Project {
 }
 
 export interface Embed {
-  provider: 'youtube' | 'vimeo';
-  /** The video ID only, e.g. 'dQw4w9WgXcQ' for YouTube. Empty = "to be added". */
+  /** 'file' plays a video stored in public/ on this site. */
+  provider: 'youtube' | 'vimeo' | 'file';
+  /**
+   * YouTube or Vimeo: the video ID only, e.g. 'dQw4w9WgXcQ'.
+   * 'file': the path of the file in public/, e.g. '/videos/my-video.mp4'.
+   * Empty = "to be added".
+   */
   id: string;
+  /** 'file' only: still image shown before playback, e.g. '/videos/my-video-poster.jpg'. */
+  poster?: string;
 }
 
 export interface Recitation {
@@ -61,13 +68,19 @@ export interface Recitation {
 }
 
 export interface Video {
+  /** Used for links, e.g. /creative/#the-lonely-guitar. */
+  slug: string;
   title: Loc;
   duration: string;
-  /** One line on the tools used to make it. */
+  /** One line on the tools used to make it. Leave empty to hide the line. */
   tools: Loc;
   embed: Embed;
-  /** Whether the video has captions. */
+  /** Whether the video has captions (subtitles). */
   captions: boolean;
+  /** Optional text shown under the video, one string per paragraph. */
+  description?: Loc<string[]>;
+  /** true also shows this video on the home page (the first featured one). */
+  featured?: boolean;
   sample?: boolean;
 }
 
@@ -664,15 +677,27 @@ export const recitations: Recitation[] = [
 
 export const videos: Video[] = [
   {
-    // TODO: sample entry. Replace with a real video.
-    title: { en: 'Sample animated story', de: 'Beispiel für eine animierte Geschichte' },
-    duration: '0:00',
-    tools: {
-      en: 'List the tools here, for example the image, voice and editing tools you used.',
-      de: 'Hier die Werkzeuge nennen, zum Beispiel die verwendeten Bild-, Sprach- und Schnittwerkzeuge.',
+    slug: 'the-lonely-guitar',
+    title: { en: 'The Lonely Guitar', de: 'Die einsame Gitarre' },
+    duration: '3:00',
+    // Optional: name the tools you used, e.g. { en: '…', de: '…' }.
+    tools: { en: '', de: '' },
+    embed: {
+      provider: 'file',
+      id: '/videos/the-lonely-guitar.mp4',
+      poster: '/videos/the-lonely-guitar-poster.jpg',
     },
-    embed: { provider: 'youtube', id: '' },
     captions: false,
-    sample: true,
+    featured: true,
+    description: {
+      en: [
+        'No one knows how many leaves have fallen this year, not even the tree itself. But each fallen leaf knows that it has fallen, that it will never come back in the summer. It knows its journey with the tree has finished. Soon, it will meet the soil. However, a new bud will come, carrying no memory of the leaf that once lived there.',
+        'Therefore, a lonely guitar is playing the saddest melody. Perhaps that’s what farewell sounds like, a quiet ache hidden beneath the beauty of letting go. No promises of return, no certainty of being remembered, just the bittersweet acceptance that some things are meant to leave, even when a part of us wishes they could stay forever.',
+      ],
+      de: [
+        'Niemand weiß, wie viele Blätter in diesem Jahr gefallen sind, nicht einmal der Baum selbst. Doch jedes gefallene Blatt weiß, dass es gefallen ist und dass es im Sommer nie zurückkehren wird. Es weiß, dass seine Reise mit dem Baum zu Ende ist. Bald wird es der Erde begegnen. Und doch wird eine neue Knospe kommen, die keine Erinnerung an das Blatt in sich trägt, das einst dort lebte.',
+        'Darum spielt eine einsame Gitarre die traurigste Melodie. Vielleicht klingt so ein Abschied: ein leiser Schmerz, verborgen unter der Schönheit des Loslassens. Kein Versprechen einer Rückkehr, keine Gewissheit, in Erinnerung zu bleiben, nur das bittersüße Annehmen, dass manche Dinge gehen müssen, auch wenn ein Teil von uns sich wünscht, sie könnten für immer bleiben.',
+      ],
+    },
   },
 ];

@@ -118,6 +118,21 @@ Upload it to YouTube or Vimeo, then add an entry to `recitations` or `videos` in
 
 For videos use `tools: { en: 'What you made it with', de: 'Womit es erstellt wurde' }` and `captions: true` if the video has captions. Players load only when a visitor presses play.
 
+A video can also be stored on the site itself instead of YouTube or Vimeo. Put the MP4 (under 100 MB, GitHub's file limit) and a still image in `public/videos/`, then use:
+
+```ts
+{
+  slug: 'my-video',               // link: /creative/#my-video
+  title: { en: 'Title', de: 'Titel' },
+  duration: '3:00',
+  tools: { en: '', de: '' },      // empty hides the "Made with" line
+  embed: { provider: 'file', id: '/videos/my-video.mp4', poster: '/videos/my-video-poster.jpg' },
+  captions: false,
+  description: { en: ['Paragraph one', 'Paragraph two'], de: ['Absatz eins', 'Absatz zwei'] },
+  featured: true,                 // also shows the video on the home page
+},
+```
+
 ### Skills, experience, education
 
 Edit the `skills`, `experience`, `education` and `certifications` lists in `content/site.ts`.
