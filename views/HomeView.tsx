@@ -21,6 +21,7 @@ import Section from '@/components/Section';
 import ProjectCard from '@/components/ProjectCard';
 import StoryCard from '@/components/StoryCard';
 import VideoFeature from '@/components/VideoFeature';
+import FloatingVideo from '@/components/FloatingVideo';
 import Timeline from '@/components/Timeline';
 import ContactForm from '@/components/ContactForm';
 import { socialLinks } from '@/components/social';
@@ -61,6 +62,9 @@ export default function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <>
+      {/* Small floating player in the corner, so visitors see the video first. */}
+      {featuredVideo ? <FloatingVideo video={featuredVideo} locale={locale} /> : null}
+
       {/* ------------------------------------------------------------ hero */}
       <section aria-labelledby="hero-title" className="container-page pt-12 md:pt-20">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
