@@ -152,10 +152,6 @@ export const hero = {
       'ISTQB-zertifiziert, erfahren in manuellen, API- und automatisierten Tests mit Playwright und Selenium, mit einer Veröffentlichung auf einer IEEE-Konferenz.',
     ],
   },
-  portraitCaption: {
-    en: 'Detected: one tester, confidence 0.99.',
-    de: 'Erkannt: ein Tester, Konfidenz 0,99.',
-  },
   facts: [
     {
       label: { en: 'Certification', de: 'Zertifizierung' },

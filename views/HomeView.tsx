@@ -110,7 +110,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
                 />
               </picture>
             </div>
-            <figcaption className="label mt-3 text-center">{hero.portraitCaption[locale]}</figcaption>
           </figure>
         </div>
 
