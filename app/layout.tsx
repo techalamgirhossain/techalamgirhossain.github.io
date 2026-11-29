@@ -30,10 +30,10 @@ export const viewport: Viewport = {
 
 /**
  * Runs before first paint: sets the page language from the URL (/de/ is
- * German), applies the saved theme or the visitor's system setting, and marks
- * the page as JS-enabled.
+ * German) and marks the page as JS-enabled. Light and dark follow the system
+ * setting in CSS; the old saved theme from the removed toggle is cleared.
  */
-const headScript = `(function(){var r=document.documentElement;r.classList.add('js');if(/(^|\\/)de(\\/|$)/.test(location.pathname))r.lang='de';try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.classList.toggle('dark',d);}catch(e){}})();`;
+const headScript = `(function(){var r=document.documentElement;r.classList.add('js');if(/(^|\\/)de(\\/|$)/.test(location.pathname))r.lang='de';try{localStorage.removeItem('theme');}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

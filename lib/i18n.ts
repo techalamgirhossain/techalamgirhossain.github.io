@@ -20,8 +20,6 @@ export const ui = {
     },
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
-    themeLight: 'Switch to light theme',
-    themeDark: 'Switch to dark theme',
     languageLabel: 'Language',
     email: 'Email',
 
@@ -148,8 +146,6 @@ export const ui = {
     },
     menuOpen: 'Menü öffnen',
     menuClose: 'Menü schließen',
-    themeLight: 'Zum hellen Design wechseln',
-    themeDark: 'Zum dunklen Design wechseln',
     languageLabel: 'Sprache',
     email: 'E-Mail',
 

@@ -2,7 +2,8 @@
 const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 module.exports = {
-  darkMode: 'class',
+  // dark: styles follow the visitor's system setting (no toggle on the site).
+  darkMode: 'media',
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './views/**/*.{ts,tsx}', './content/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   theme: {
     extend: {

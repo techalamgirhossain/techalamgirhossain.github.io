@@ -20,17 +20,20 @@
   color-scheme: light;
 }
 
-.dark {
-  --bg: 17 19 26; /* near-neutral charcoal */
-  --surface: 25 28 38;
-  --ink: 237 237 240;
-  --muted: 168 171 184;
-  --line: 48 52 66;
-  --royal: 170 184 228;
-  --btn: 62 80 148;
-  --gold: 125 170 222;
-  --gold-text: 160 196 238;
-  color-scheme: dark;
+/* Dark colours follow the visitor's system setting and switch live with it. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 17 19 26; /* near-neutral charcoal */
+    --surface: 25 28 38;
+    --ink: 237 237 240;
+    --muted: 168 171 184;
+    --line: 48 52 66;
+    --royal: 170 184 228;
+    --btn: 62 80 148;
+    --gold: 125 170 222;
+    --gold-text: 160 196 238;
+    color-scheme: dark;
+  }
 }
 
 @layer base {

@@ -164,6 +164,6 @@ After deploying, set `site.url` in `content/site.ts` to the live address and dep
 
 - Semantic landmarks, a skip link, visible keyboard focus, and labelled controls throughout.
 - Colour pairs meet WCAG AA contrast in both themes. Gold is used for text only in its darker (light mode) or lighter (dark mode) variant.
-- The theme follows the visitor's system setting until they use the toggle. Fade-in is disabled when the visitor prefers reduced motion.
+- Light and dark follow the visitor's system setting automatically and switch when it changes. There is no manual toggle. Fade-in is disabled when the visitor prefers reduced motion.
 - Fonts are self-hosted, the portrait is served as WebP with a JPEG fallback, and images below the first screen load lazily.
 - Add captions on YouTube for each video and a `transcriptUrl` for each recitation where you can.

@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { site, locales } from '@/content/site';
 import { lp, switchPath, ui } from '@/lib/i18n';
-import ThemeToggle from './ThemeToggle';
 import { useLocale } from './useLocale';
 
 /** "English / Deutsch": links to the same page in each language. */
@@ -85,7 +84,6 @@ export default function Header() {
 
           <span className="hidden h-6 w-px bg-line xl:block" aria-hidden="true" />
           <LanguageSwitch className="hidden sm:block" />
-          <ThemeToggle />
 
           <button
             type="button"
