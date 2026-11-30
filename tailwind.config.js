@@ -22,6 +22,8 @@ module.exports = {
         display: ['"Cormorant Variable"', 'Georgia', 'serif'],
         sans: ['"Source Sans 3 Variable"', 'system-ui', 'sans-serif'],
         reading: ['"Source Serif 4 Variable"', '"Noto Serif Bengali Variable"', 'Georgia', 'serif'],
+        // Literata was designed for long reading on screens: used for translated stories.
+        story: ['"Literata Variable"', 'Georgia', 'serif'],
       },
     },
   },

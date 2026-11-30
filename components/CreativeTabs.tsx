@@ -3,15 +3,18 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { Locale, Recitation, Video } from '@/content/site';
 import type { StoryMeta } from '@/lib/stories';
+import type { NarratedStoryWithText } from '@/lib/storytelling';
 import { ui } from '@/lib/i18n';
 import LiteEmbed from './LiteEmbed';
 import StoryCard from './StoryCard';
 import VideoFeature from './VideoFeature';
+import StorytellingFeature from './StorytellingFeature';
 
-const TAB_IDS = ['stories', 'recitations', 'videos'] as const;
+const TAB_IDS = ['storytelling', 'stories', 'recitations', 'videos'] as const;
 type TabId = (typeof TAB_IDS)[number];
 
 interface Props {
+  narrated: NarratedStoryWithText[];
   stories: StoryMeta[];
   recitations: Recitation[];
   videos: Video[];
@@ -22,9 +25,9 @@ function Empty({ children }: { children: ReactNode }) {
   return <p className="border border-dashed border-line p-6 text-muted">{children}</p>;
 }
 
-export default function CreativeTabs({ stories, recitations, videos, locale }: Props) {
+export default function CreativeTabs({ narrated, stories, recitations, videos, locale }: Props) {
   const t = ui[locale];
-  const [tab, setTab] = useState<TabId>('stories');
+  const [tab, setTab] = useState<TabId>('storytelling');
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   // Allow links such as /creative/#recitations to open a specific tab, and
@@ -32,11 +35,11 @@ export default function CreativeTabs({ stories, recitations, videos, locale }: P
   useEffect(() => {
     const fromHash = decodeURIComponent(window.location.hash.replace('#', ''));
     if ((TAB_IDS as readonly string[]).includes(fromHash)) setTab(fromHash as TabId);
-    else if (videos.some((v) => v.slug === fromHash)) {
-      setTab('videos');
+    else if (videos.some((v) => v.slug === fromHash) || narrated.some((n) => n.slug === fromHash)) {
+      setTab(videos.some((v) => v.slug === fromHash) ? 'videos' : 'storytelling');
       requestAnimationFrame(() => document.getElementById(fromHash)?.scrollIntoView());
     }
-  }, [videos]);
+  }, [videos, narrated]);
 
   function select(id: TabId) {
     setTab(id);
@@ -77,6 +80,20 @@ export default function CreativeTabs({ stories, recitations, videos, locale }: P
             {t.tabs[id]}
           </button>
         ))}
+      </div>
+
+      <div role="tabpanel" id="panel-storytelling" aria-labelledby="tab-storytelling" hidden={tab !== 'storytelling'} tabIndex={0} className="pt-8">
+        {narrated.length === 0 ? (
+          <Empty>{t.noStorytelling}</Empty>
+        ) : (
+          <ul className="space-y-20">
+            {narrated.map((n) => (
+              <li key={n.slug}>
+                <StorytellingFeature story={n} locale={locale} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div role="tabpanel" id="panel-stories" aria-labelledby="tab-stories" hidden={tab !== 'stories'} tabIndex={0} className="pt-8">

@@ -152,6 +152,22 @@ html.js [data-reveal].is-visible {
   @apply mx-auto my-10 w-16 border-gold;
 }
 
+/* Translated story under a video (Storytelling tab). Literata is made for
+   long reading on screens; the size, line height and measure keep it easy. */
+.prose-translation {
+  @apply font-story text-ink;
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.1875rem);
+  line-height: 1.85;
+  font-optical-sizing: auto;
+  hyphens: manual;
+}
+.prose-translation > * + * {
+  margin-top: 1.2em;
+}
+.prose-translation > p:last-of-type {
+  font-style: italic;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

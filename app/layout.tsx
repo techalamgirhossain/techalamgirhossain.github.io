@@ -3,6 +3,7 @@ import '@fontsource-variable/cormorant/index.css';
 import '@fontsource-variable/cormorant/wght-italic.css';
 import '@fontsource-variable/source-sans-3/index.css';
 import '@fontsource-variable/source-serif-4/index.css';
+import '@fontsource-variable/literata/index.css';
 import '@fontsource-variable/noto-serif-bengali/index.css';
 import './globals.css';
 import { site } from '@/content/site';

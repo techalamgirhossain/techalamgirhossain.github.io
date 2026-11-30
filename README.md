@@ -23,7 +23,7 @@ app/                         Pages (one folder per URL). Each page.tsx is a thin
   projects/                  Project grid with Testing and AI/ML filter
   projects/shoplifting-detection/   Thesis case study
   research/                  Abstract, literature review, publications
-  creative/                  "Beyond the code": stories, recitations, videos
+  creative/                  "Beyond the code": storytelling, stories, recitations, videos
   creative/stories/[slug]/   Reading page, one per Markdown file
   globals.css                Colours (light and dark), typography, shared styles
   sitemap.ts, robots.ts      Generated sitemap.xml and robots.txt
@@ -32,6 +32,7 @@ components/                  Reusable pieces. You should not need to edit these.
 content/
   site.ts                    ALL structured content, in English and German: edit this file
   stories/*.md               One Markdown file per story
+  storytelling/*.{en,de}.md  Translations shown under the Storytelling videos
 lib/
   i18n.ts                    Fixed interface labels (buttons, headings) in both languages
   meta.ts, stories.ts        Page metadata and Markdown loading
@@ -132,6 +133,17 @@ A video can also be stored on the site itself instead of YouTube or Vimeo. Put t
   featured: true,                 // also shows the video on the home page
 },
 ```
+
+### A story told on video (Storytelling tab)
+
+The first tab of the creative page shows stories told on video, each with its translation underneath. Add an entry to `storytelling` in `content/site.ts` (title, original title, duration, video file, narration language, date written, credit), put the MP4 (under 100 MB) and a still in `public/videos/`, and add the translations as Markdown files named after the slug:
+
+```
+content/storytelling/a-journey-by-rickshaw.en.md
+content/storytelling/a-journey-by-rickshaw.de.md
+```
+
+Each page shows the translation in its own language, with a button to switch to the other one. The reading time is calculated from the text. A line break inside a paragraph is kept. Translations are set in Literata, a typeface made for long reading on screens.
 
 ### Skills, experience, education
 

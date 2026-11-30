@@ -84,6 +84,30 @@ export interface Video {
   sample?: boolean;
 }
 
+/**
+ * A story told on video ("Storytelling" tab of the creative page). The
+ * translations shown under the video are Markdown files in
+ * content/storytelling/, named <slug>.en.md and <slug>.de.md.
+ */
+export interface NarratedStory {
+  /** Used for links, e.g. /creative/#a-journey-by-rickshaw, and for the text files. */
+  slug: string;
+  title: Loc;
+  /** The title in the language the story was written in, e.g. Bangla. */
+  originalTitle: string;
+  /** BCP-47 code of the original language, e.g. 'bn'. */
+  originalLanguage: string;
+  /** Video length, e.g. '6:50'. */
+  duration: string;
+  embed: Embed;
+  /** Language of the narration and of the captions in the video. */
+  narration: Loc;
+  /** When the original story was written (YYYY-MM-DD), or ''. */
+  written: string;
+  /** Credit line, e.g. who wrote, voiced and conceived it. */
+  credit: Loc;
+}
+
 export interface TimelineItem {
   period: Loc;
   title: Loc;
@@ -698,6 +722,30 @@ export const videos: Video[] = [
         'Niemand weiß, wie viele Blätter in diesem Jahr gefallen sind, nicht einmal der Baum selbst. Doch jedes gefallene Blatt weiß, dass es gefallen ist und dass es im Sommer nie zurückkehren wird. Es weiß, dass seine Reise mit dem Baum zu Ende ist. Bald wird es der Erde begegnen. Und doch wird eine neue Knospe kommen, die keine Erinnerung an das Blatt in sich trägt, das einst dort lebte.',
         'Darum spielt eine einsame Gitarre die traurigste Melodie. Vielleicht klingt so ein Abschied: ein leiser Schmerz, verborgen unter der Schönheit des Loslassens. Kein Versprechen einer Rückkehr, keine Gewissheit, in Erinnerung zu bleiben, nur das bittersüße Annehmen, dass manche Dinge gehen müssen, auch wenn ein Teil von uns sich wünscht, sie könnten für immer bleiben.',
       ],
+    },
+  },
+];
+
+export const storytelling: NarratedStory[] = [
+  {
+    slug: 'a-journey-by-rickshaw',
+    title: { en: 'A Journey by Rickshaw', de: 'Eine Reise mit der Rikscha' },
+    originalTitle: 'এ জার্নি বাই রিকশা',
+    originalLanguage: 'bn',
+    duration: '6:50',
+    embed: {
+      provider: 'file',
+      id: '/videos/a-journey-by-rickshaw.mp4',
+      poster: '/videos/a-journey-by-rickshaw-poster.jpg',
+    },
+    narration: {
+      en: 'Narrated in Bangla, with Bangla captions',
+      de: 'Auf Bangla erzählt, mit bengalischen Untertiteln',
+    },
+    written: '2021-07-06',
+    credit: {
+      en: 'Story, voice and video concept: Alamgir Jony',
+      de: 'Geschichte, Stimme und Videokonzept: Alamgir Jony',
     },
   },
 ];
