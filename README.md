@@ -23,7 +23,7 @@ app/                         Pages (one folder per URL). Each page.tsx is a thin
   projects/                  Project grid with Testing and AI/ML filter
   projects/shoplifting-detection/   Thesis case study
   research/                  Abstract, literature review, publications
-  creative/                  "Beyond the code": storytelling, stories, recitations, videos
+  creative/                  "Beyond the code": storytelling, recitations, videos
   creative/stories/[slug]/   Reading page, one per Markdown file
   globals.css                Colours (light and dark), typography, shared styles
   sitemap.ts, robots.ts      Generated sitemap.xml and robots.txt
@@ -83,6 +83,8 @@ Add a block to the `projects` list in `content/site.ts`:
 
 ### A story
 
+The creative page no longer has a tab for written stories, and the home page no longer shows a story teaser. Story pages are still built from `content/stories/` and can be linked directly; they are left out of the sitemap.
+
 Add a Markdown file to `content/stories/`. The file name becomes the URL, so `content/stories/my-story.md` is published at `/creative/stories/my-story/` and `/de/creative/stories/my-story/`. A story is shown in the language it is written in on both versions of the site; only the page around it changes language. Start the file with this header:
 
 ```md
@@ -136,7 +138,7 @@ A video can also be stored on the site itself instead of YouTube or Vimeo. Put t
 
 ### A story told on video (Storytelling tab)
 
-The first tab of the creative page shows stories told on video, each with its translation underneath. Add an entry to `storytelling` in `content/site.ts` (title, original title, duration, video file, narration language, date written, credit), put the MP4 (under 100 MB) and a still in `public/videos/`, and add the translations as Markdown files named after the slug:
+The first tab of the creative page lists stories told on video, numbered, as "1. Title (duration)". The title opens the video in a player on the page, and the translation is shown underneath. Add an entry to `storytelling` in `content/site.ts` (title, original title, duration, video file, narration language, date written, credit), put the MP4 (under 100 MB) and a still in `public/videos/`, and add the translations as Markdown files named after the slug:
 
 ```
 content/storytelling/a-journey-by-rickshaw.en.md

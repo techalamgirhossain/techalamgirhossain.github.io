@@ -15,12 +15,10 @@ import {
   type Loc,
   type Locale,
 } from '@/content/site';
-import { getStoryMetas } from '@/lib/stories';
 import { asset } from '@/lib/paths';
 import { lp, ui } from '@/lib/i18n';
 import Section from '@/components/Section';
 import ProjectCard from '@/components/ProjectCard';
-import StoryCard from '@/components/StoryCard';
 import VideoFeature from '@/components/VideoFeature';
 import FloatingVideo from '@/components/FloatingVideo';
 import Timeline from '@/components/Timeline';
@@ -54,8 +52,6 @@ function SkillSuite({ title, items, passed }: { title: string; items: string[]; 
 
 export default function HomeView({ locale }: { locale: Locale }) {
   const t = ui[locale];
-  const stories = getStoryMetas();
-  const featuredStory = stories.find((s) => s.featured) ?? stories[0];
   const featuredVideo = videos.find((v) => v.featured);
   const homeProjects = projects.filter((p) => p.featured && p.slug !== thesis.slug);
   const socials = socialLinks();
@@ -219,7 +215,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       {/* ------------------------------------------- creative: beyond the code */}
-      {featuredVideo || featuredStory ? (
+      {featuredVideo ? (
         <Section id="creative" title={t.beyondCode}>
           <p className="max-w-[62ch] text-lg text-muted">{creative.intro[locale][0]}</p>
           {featuredVideo ? (
@@ -230,11 +226,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
                   {t.allVideos}
                 </Link>
               </p>
-            </div>
-          ) : null}
-          {featuredStory ? (
-            <div className="mt-12">
-              <StoryCard story={featuredStory} locale={locale} compact />
             </div>
           ) : null}
           <p className="mt-6">

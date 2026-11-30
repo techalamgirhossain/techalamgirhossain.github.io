@@ -1,5 +1,4 @@
 import { creative, recitations, videos, type Locale } from '@/content/site';
-import { getStoryMetas } from '@/lib/stories';
 import { getNarratedStories } from '@/lib/storytelling';
 import { ui } from '@/lib/i18n';
 import PageHeader from '@/components/PageHeader';
@@ -25,7 +24,7 @@ export default function CreativeView({ locale }: { locale: Locale }) {
       <div className="container-page pt-12">
         <Rule />
         <div className="pt-12">
-          <CreativeTabs narrated={getNarratedStories()} stories={getStoryMetas()} recitations={recitations} videos={videos} locale={locale} />
+          <CreativeTabs narrated={getNarratedStories()} recitations={recitations} videos={videos} locale={locale} />
         </div>
       </div>
     </>

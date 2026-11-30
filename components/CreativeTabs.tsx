@@ -2,20 +2,17 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { Locale, Recitation, Video } from '@/content/site';
-import type { StoryMeta } from '@/lib/stories';
 import type { NarratedStoryWithText } from '@/lib/storytelling';
 import { ui } from '@/lib/i18n';
 import LiteEmbed from './LiteEmbed';
-import StoryCard from './StoryCard';
 import VideoFeature from './VideoFeature';
 import StorytellingFeature from './StorytellingFeature';
 
-const TAB_IDS = ['storytelling', 'stories', 'recitations', 'videos'] as const;
+const TAB_IDS = ['storytelling', 'recitations', 'videos'] as const;
 type TabId = (typeof TAB_IDS)[number];
 
 interface Props {
   narrated: NarratedStoryWithText[];
-  stories: StoryMeta[];
   recitations: Recitation[];
   videos: Video[];
   locale: Locale;
@@ -25,7 +22,7 @@ function Empty({ children }: { children: ReactNode }) {
   return <p className="border border-dashed border-line p-6 text-muted">{children}</p>;
 }
 
-export default function CreativeTabs({ narrated, stories, recitations, videos, locale }: Props) {
+export default function CreativeTabs({ narrated, recitations, videos, locale }: Props) {
   const t = ui[locale];
   const [tab, setTab] = useState<TabId>('storytelling');
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -86,27 +83,13 @@ export default function CreativeTabs({ narrated, stories, recitations, videos, l
         {narrated.length === 0 ? (
           <Empty>{t.noStorytelling}</Empty>
         ) : (
-          <ul className="space-y-20">
-            {narrated.map((n) => (
+          <ol className="space-y-20">
+            {narrated.map((n, i) => (
               <li key={n.slug}>
-                <StorytellingFeature story={n} locale={locale} />
+                <StorytellingFeature story={n} number={i + 1} locale={locale} />
               </li>
             ))}
-          </ul>
-        )}
-      </div>
-
-      <div role="tabpanel" id="panel-stories" aria-labelledby="tab-stories" hidden={tab !== 'stories'} tabIndex={0} className="pt-8">
-        {stories.length === 0 ? (
-          <Empty>{t.noStories}</Empty>
-        ) : (
-          <ul className="space-y-6">
-            {stories.map((s) => (
-              <li key={s.slug}>
-                <StoryCard story={s} locale={locale} />
-              </li>
-            ))}
-          </ul>
+          </ol>
         )}
       </div>
 
