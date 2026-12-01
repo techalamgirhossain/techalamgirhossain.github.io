@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { research, thesis, type Locale } from '@/content/site';
+import { contact, research, thesis, type Locale } from '@/content/site';
 import { lp, ui } from '@/lib/i18n';
 import PageHeader from '@/components/PageHeader';
 import Section from '@/components/Section';
@@ -55,6 +55,13 @@ export default function ResearchView({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        {contact.scholar ? (
+          <p className="mt-10">
+            <a href={contact.scholar} className="link font-semibold" rel="me noopener">
+              {t.allOnScholar}
+            </a>
+          </p>
+        ) : null}
       </Section>
     </>
   );

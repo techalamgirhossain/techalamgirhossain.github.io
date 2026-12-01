@@ -48,6 +48,7 @@ Search the project for `TODO` to find every placeholder. The main ones, all in `
 | Your domain (for sitemap and social previews) | `site.url` |
 | CV download | Put the PDF at `public/cv.pdf`, set `site.cvUrl` to `'/cv.pdf'`. Optional German CV: `public/cv-de.pdf` and `site.cvUrlDe` |
 | GitHub, YouTube, blog links | `contact.github`, `contact.youtube`, `contact.blog` |
+| Google Scholar profile (footer, contact section and Research page) | `contact.scholar` |
 | Contact form delivery | `contact.formEndpoint` (see below) |
 | Thesis metrics | `thesis.results` |
 | Final thesis abstract and literature topics | `research` |

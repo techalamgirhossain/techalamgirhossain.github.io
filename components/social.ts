@@ -4,6 +4,7 @@ import { contact } from '@/content/site';
 export function socialLinks(): { label: string; href: string }[] {
   return [
     { label: 'LinkedIn', href: contact.linkedin },
+    { label: 'Google Scholar', href: contact.scholar },
     { label: 'GitHub', href: contact.github },
     { label: 'YouTube', href: contact.youtube },
     { label: 'Blog', href: contact.blog },

@@ -84,6 +84,7 @@ export const ui = {
     literature: 'Literature review',
     publications: 'Publications',
     viewIeee: 'View on IEEE Xplore',
+    allOnScholar: 'All publications on Google Scholar',
 
     creativeKicker: 'Storytelling, recitations and animated videos',
     creativeTabsLabel: 'Creative work',
@@ -220,6 +221,7 @@ export const ui = {
     literature: 'Literaturüberblick',
     publications: 'Veröffentlichungen',
     viewIeee: 'Auf IEEE Xplore ansehen',
+    allOnScholar: 'Alle Veröffentlichungen bei Google Scholar',
 
     creativeKicker: 'Erzählkunst, Rezitationen und animierte Videos',
     creativeTabsLabel: 'Kreative Arbeiten',

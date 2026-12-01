@@ -150,6 +150,7 @@ export const site = {
 export const contact = {
   email: 'alamgir.hsrw@gmail.com',
   linkedin: 'https://www.linkedin.com/in/techalamgirhossain',
+  scholar: 'https://scholar.google.com/citations?user=tFyXS4MAAAAJ',
   github: '', // TODO: add your GitHub profile URL
   youtube: '', // TODO: add your YouTube channel URL
   blog: '', // TODO: optional, add your blog URL
