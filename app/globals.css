@@ -383,6 +383,43 @@ html.js [data-reveal].is-visible {
   font-size: calc(var(--book-pw, 460px) * 0.04);
   opacity: 0.8;
 }
+/* Covers with a picture (content/site.ts, storytelling[].cover) */
+.book-cover-image {
+  background: #0b1026;
+}
+.book-cover-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.book-cover-hinge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.book-cover.--right .book-cover-hinge {
+  background: linear-gradient(
+    to right,
+    rgb(0 0 0 / 0.5),
+    rgb(0 0 0 / 0) 3%,
+    rgb(255 255 255 / 0.08) 4%,
+    rgb(255 255 255 / 0) 6.5%
+  );
+}
+.book-cover.--left .book-cover-hinge {
+  background: linear-gradient(
+    to left,
+    rgb(0 0 0 / 0.5),
+    rgb(0 0 0 / 0) 3%,
+    rgb(255 255 255 / 0.08) 4%,
+    rgb(255 255 255 / 0) 6.5%
+  );
+}
 .book-back .book-cover-frame {
   justify-content: center;
   gap: 1.2em;

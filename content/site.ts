@@ -108,6 +108,11 @@ export interface NarratedStory {
   credit: Loc;
   /** Writer of the story: on the book's covers, title page and page headings. */
   author: string;
+  /**
+   * Optional cover pictures for the book view, 2 : 3 (e.g. 1000 x 1500 px),
+   * in public/. Without them the book has a plain blue cover.
+   */
+  cover?: { front: string; back: string };
 }
 
 export interface TimelineItem {
@@ -771,5 +776,9 @@ export const storytelling: NarratedStory[] = [
       de: 'Geschichte, Stimme und Videokonzept: Alamgir Jony',
     },
     author: 'Md Alamgir Hossain',
+    cover: {
+      front: '/books/a-journey-by-rickshaw-front.jpg',
+      back: '/books/a-journey-by-rickshaw-back.jpg',
+    },
   },
 ];

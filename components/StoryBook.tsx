@@ -7,6 +7,7 @@ import type { NarratedStoryWithText } from '@/lib/storytelling';
 import { ui } from '@/lib/i18n';
 import { bookLayout, paginate, textBox, type BookLayout } from '@/lib/paginate';
 import { playPageTurn } from '@/lib/pageTurnSound';
+import { asset } from '@/lib/paths';
 
 const LANGUAGE_NAMES: Record<Locale, string> = { en: 'English', de: 'Deutsch' };
 const SOUND_KEY = 'story-book-sound';
@@ -21,6 +22,11 @@ interface Sheet {
   hard?: boolean;
 }
 
+/** A cover picture, with a shaded hinge on the spine side. */
+function coverArt(src: string, alt: string) {
+  return `<img class="book-cover-art" src="${esc(asset(src))}" alt="${esc(alt)}" draggable="false" decoding="async"><span class="book-cover-hinge" aria-hidden="true"></span>`;
+}
+
 /** Cover, title page, text pages, an even page count, back cover. */
 function sheets(story: NarratedStoryWithText, lang: Locale, layout: BookLayout, textPages: string[]): Sheet[] {
   const s = ui[lang].storytelling;
@@ -31,9 +37,11 @@ function sheets(story: NarratedStoryWithText, lang: Locale, layout: BookLayout, 
   const out: Sheet[] = [];
 
   out.push({
-    className: 'book-cover',
+    className: story.cover ? 'book-cover book-cover-image' : 'book-cover',
     hard: true,
-    html: `<div class="book-cover-frame">
+    html: story.cover
+      ? coverArt(story.cover.front, s.coverAlt(story.title[lang], story.author))
+      : `<div class="book-cover-frame">
       <p class="book-cover-author">${esc(story.author)}</p>
       <div><h3 class="book-cover-title">${title}</h3><div class="book-orn" aria-hidden="true"></div>${original}</div>
       <p class="book-cover-foot" aria-hidden="true">&#10022;</p>
@@ -65,9 +73,11 @@ function sheets(story: NarratedStoryWithText, lang: Locale, layout: BookLayout, 
   if ((out.length - 1) % 2 === 1) out.push({ className: 'book-blank', html: '' });
 
   out.push({
-    className: 'book-cover book-back',
+    className: story.cover ? 'book-cover book-back book-cover-image' : 'book-cover book-back',
     hard: true,
-    html: `<div class="book-cover-frame"><p class="book-cover-foot" aria-hidden="true">&#10022;</p><p class="book-cover-author">${esc(
+    html: story.cover
+      ? coverArt(story.cover.back, s.backCoverAlt(story.title[lang], story.author))
+      : `<div class="book-cover-frame"><p class="book-cover-foot" aria-hidden="true">&#10022;</p><p class="book-cover-author">${esc(
       story.author,
     )}</p></div>`,
   });

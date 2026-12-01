@@ -5,6 +5,9 @@
  * Runs in the browser only.
  */
 
+/** Page height divided by page width. */
+export const PAGE_RATIO = 1.5;
+
 export interface BookLayout {
   portrait: boolean;
   pageW: number;
@@ -15,15 +18,15 @@ export interface BookLayout {
   padBottom: number;
 }
 
-/** Page size for the space available, as an A-series page (1 : 1.414). */
+/** Page size for the space available, in the 2 : 3 shape of a novel (and of the cover pictures). */
 export function bookLayout(available: number, viewportH: number): BookLayout {
   const portrait = available < 720;
   let pageW = portrait ? Math.min(available, 480) : Math.min(Math.floor(available / 2), 470);
-  let pageH = Math.round(pageW * 1.414);
+  let pageH = Math.round(pageW * PAGE_RATIO);
   const maxH = Math.max(440, viewportH - 150);
   if (pageH > maxH) {
     pageH = maxH;
-    pageW = Math.round(pageH / 1.414);
+    pageW = Math.round(pageH / PAGE_RATIO);
   }
   pageW = Math.floor(pageW);
   return {
