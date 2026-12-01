@@ -4,9 +4,9 @@ import type { NarratedStoryWithText } from '@/lib/storytelling';
 import { lp, ui } from '@/lib/i18n';
 import { asset } from '@/lib/paths';
 import { StoryFacts } from '@/components/StorytellingFeature';
-import StoryTranslation from '@/components/StoryTranslation';
+import StoryBook from '@/components/StoryBook';
 
-/** The page of a story told on video: the video first, then the story. */
+/** The page of a story told on video: the video first, then the story as a book. */
 export default function NarratedStoryView({ story, locale }: { story: NarratedStoryWithText; locale: Locale }) {
   const s = ui[locale].storytelling;
   const src = story.embed.provider === 'file' ? asset(story.embed.id) : '';
@@ -42,8 +42,8 @@ export default function NarratedStoryView({ story, locale }: { story: NarratedSt
           </div>
         ) : null}
 
-        <div className="mt-16 max-w-[38rem] border-t border-line pt-10">
-          <StoryTranslation story={story} locale={locale} />
+        <div className="mt-16 border-t border-line pt-10">
+          <StoryBook story={story} locale={locale} />
         </div>
 
         <footer className="mt-16 border-t border-line pt-8">

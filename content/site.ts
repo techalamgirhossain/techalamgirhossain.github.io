@@ -106,6 +106,8 @@ export interface NarratedStory {
   written: string;
   /** Credit line, e.g. who wrote, voiced and conceived it. */
   credit: Loc;
+  /** Author name for the cover of the book view of the story. */
+  author: string;
 }
 
 export interface TimelineItem {
@@ -748,5 +750,6 @@ export const storytelling: NarratedStory[] = [
       en: 'Story, voice and video concept: Alamgir Jony',
       de: 'Geschichte, Stimme und Videokonzept: Alamgir Jony',
     },
+    author: 'Alamgir Jony',
   },
 ];
