@@ -211,6 +211,20 @@ export default function HomeView({ locale }: { locale: Locale }) {
         </p>
       </Section>
 
+      {/* ------------------------------------------------------ experience */}
+      <Section id="experience" title={t.experience}>
+        <h3 className="mb-6 text-3xl text-ink">{t.work}</h3>
+        <Timeline items={experience} locale={locale} />
+        <h3 className="mb-6 mt-14 text-3xl text-ink">{t.education}</h3>
+        <Timeline items={education} locale={locale} />
+        <h3 className="mb-4 mt-14 text-3xl text-ink">{t.certifications}</h3>
+        <ul className="list-disc space-y-1 pl-5 marker:text-gold">
+          {certifications.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+      </Section>
+
       {/* ------------------------------------------- creative: beyond the code */}
       {featuredVideo ? (
         <Section id="creative" title={t.beyondCode}>
@@ -232,20 +246,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
           </p>
         </Section>
       ) : null}
-
-      {/* ------------------------------------------------------ experience */}
-      <Section id="experience" title={t.experience}>
-        <h3 className="mb-6 text-3xl text-ink">{t.work}</h3>
-        <Timeline items={experience} locale={locale} />
-        <h3 className="mb-6 mt-14 text-3xl text-ink">{t.education}</h3>
-        <Timeline items={education} locale={locale} />
-        <h3 className="mb-4 mt-14 text-3xl text-ink">{t.certifications}</h3>
-        <ul className="list-disc space-y-1 pl-5 marker:text-gold">
-          {certifications.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-      </Section>
 
       {/* --------------------------------------------------------- contact */}
       <Section id="contact" title={t.contact}>
