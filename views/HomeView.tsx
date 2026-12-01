@@ -33,11 +33,10 @@ function Check() {
   );
 }
 
-function SkillSuite({ title, items, passed }: { title: string; items: string[]; passed: string }) {
+function SkillSuite({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="border border-line bg-surface p-6">
       <h3 className="text-3xl text-ink">{title}</h3>
-      <p className="label">{passed}</p>
       <ul className="mt-4 space-y-2">
         {items.map((item) => (
           <li key={item} className="flex gap-3">
@@ -155,12 +154,10 @@ export default function HomeView({ locale }: { locale: Locale }) {
           <SkillSuite
             title={skills.testing.title[locale]}
             items={skills.testing.items[locale]}
-            passed={t.checksPassed(skills.testing.items[locale].length)}
           />
           <SkillSuite
             title={skills.aiml.title[locale]}
             items={skills.aiml.items[locale]}
-            passed={t.checksPassed(skills.aiml.items[locale].length)}
           />
         </div>
         <dl className="mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-2">
