@@ -44,7 +44,7 @@ function sheets(story: NarratedStoryWithText, lang: Locale, layout: BookLayout, 
     className: 'book-titlepage',
     html: `<div class="book-titlepage-inner">
       <p class="book-tp-title">${title}</p>
-      <p class="book-tp-writer">${esc(story.writer)}</p>
+      <p class="book-tp-writer">${esc(story.author)}</p>
       <p class="book-tp-note">${esc(s.totalReadingTime(text.readingMinutes))}</p>
     </div>`,
   });

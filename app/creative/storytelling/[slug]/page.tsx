@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!story) return {};
   return pageMeta(L, `/creative/storytelling/${story.slug}/`, {
     title: story.title[L],
-    description: ui[L].storytelling.pageDesc(story.title[L]),
+    description: ui[L].storytelling.pageDesc(story.title[L], story.author),
     type: 'article',
     authors: [site.name],
   });
