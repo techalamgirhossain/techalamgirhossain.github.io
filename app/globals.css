@@ -318,9 +318,12 @@ html.js [data-reveal].is-visible {
   font-size: 1.15em;
   color: #4a3f33;
 }
-.book-tp-credit {
+.book-tp-writer {
   margin: 0;
-  font-size: 0.88em;
+  font-family: 'Cormorant Variable', Georgia, serif;
+  font-size: 1.35em;
+  letter-spacing: 0.04em;
+  color: #4a3f33;
 }
 .book-tp-note {
   margin: 1.4em 0 0;

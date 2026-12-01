@@ -44,10 +44,8 @@ function sheets(story: NarratedStoryWithText, lang: Locale, layout: BookLayout, 
     className: 'book-titlepage',
     html: `<div class="book-titlepage-inner">
       <p class="book-tp-title">${title}</p>
-      ${original}
-      <div class="book-orn" aria-hidden="true"></div>
-      <p class="book-tp-credit">${esc(story.credit[lang])}</p>
-      <p class="book-tp-note">${esc(s.translatedFrom)}<br>${esc(s.totalReadingTime(text.readingMinutes))}</p>
+      <p class="book-tp-writer">${esc(story.writer)}</p>
+      <p class="book-tp-note">${esc(s.totalReadingTime(text.readingMinutes))}</p>
     </div>`,
   });
 
