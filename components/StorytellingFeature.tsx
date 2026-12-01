@@ -41,8 +41,7 @@ export function StoryFacts({ story, locale }: { story: NarratedStory; locale: Lo
 
 /**
  * One entry in the Storytelling list: a numbered title that opens the story's
- * own page (the video first, then the translated story), and the facts
- * underneath.
+ * own page, where the facts, the video and the story as a book are.
  */
 export default function StorytellingFeature({
   story,
@@ -65,9 +64,6 @@ export default function StorytellingFeature({
         </Link>
         <span className="text-2xl text-muted">({story.duration})</span>
       </h3>
-      <div className="mt-3">
-        <StoryFacts story={story} locale={locale} />
-      </div>
     </article>
   );
 }
