@@ -655,6 +655,28 @@ export const education: TimelineItem[] = [
       ],
     },
   },
+  {
+    // TODO: add the years, e.g. { en: '2012 to 2014', de: '2012 bis 2014' }. While empty, no date is shown.
+    period: { en: '', de: '' },
+    title: {
+      en: 'HSC (Higher Secondary Certificate), Science',
+      de: 'HSC (Higher Secondary Certificate), naturwissenschaftlicher Zweig',
+    },
+    place: 'Ispahani Public School and College',
+    location: { en: 'Cumilla Cantonment, Cumilla, Bangladesh', de: 'Cumilla Cantonment, Cumilla, Bangladesch' },
+    points: { en: [], de: [] },
+  },
+  {
+    // TODO: add the years. While empty, no date is shown.
+    period: { en: '', de: '' },
+    title: {
+      en: 'SSC (Secondary School Certificate), Science',
+      de: 'SSC (Secondary School Certificate), naturwissenschaftlicher Zweig',
+    },
+    place: 'Ispahani Public School and College',
+    location: { en: 'Cumilla Cantonment, Cumilla, Bangladesh', de: 'Cumilla Cantonment, Cumilla, Bangladesch' },
+    points: { en: [], de: [] },
+  },
 ];
 
 /** Certificate names are kept as issued. */
