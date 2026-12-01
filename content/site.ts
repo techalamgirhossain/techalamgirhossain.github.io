@@ -656,8 +656,7 @@ export const education: TimelineItem[] = [
     },
   },
   {
-    // TODO: add the years, e.g. { en: '2012 to 2014', de: '2012 bis 2014' }. While empty, no date is shown.
-    period: { en: '', de: '' },
+    period: { en: '2013', de: '2013' },
     title: {
       en: 'HSC (Higher Secondary Certificate), Science',
       de: 'HSC (Higher Secondary Certificate), naturwissenschaftlicher Zweig',
@@ -667,8 +666,7 @@ export const education: TimelineItem[] = [
     points: { en: [], de: [] },
   },
   {
-    // TODO: add the years. While empty, no date is shown.
-    period: { en: '', de: '' },
+    period: { en: '2011', de: '2011' },
     title: {
       en: 'SSC (Secondary School Certificate), Science',
       de: 'SSC (Secondary School Certificate), naturwissenschaftlicher Zweig',
