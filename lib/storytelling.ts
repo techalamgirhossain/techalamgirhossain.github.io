@@ -43,3 +43,7 @@ export function getNarratedStories(): NarratedStoryWithText[] {
     return { ...s, text };
   });
 }
+
+export function getNarratedStory(slug: string): NarratedStoryWithText | undefined {
+  return getNarratedStories().find((s) => s.slug === slug);
+}

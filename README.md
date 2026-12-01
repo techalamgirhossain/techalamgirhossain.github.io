@@ -139,7 +139,7 @@ A video can also be stored on the site itself instead of YouTube or Vimeo. Put t
 
 ### A story told on video (Storytelling tab)
 
-The first tab of the creative page lists stories told on video, numbered, as "1. Title (duration)". The title opens the video in a player on the page, and the translation is shown underneath. Add an entry to `storytelling` in `content/site.ts` (title, original title, duration, video file, narration language, date written, credit), put the MP4 (under 100 MB) and a still in `public/videos/`, and add the translations as Markdown files named after the slug:
+The first tab of the creative page lists stories told on video, numbered, as "1. Title (duration)". The title opens the story's own page at `/creative/storytelling/<slug>/`, with the video first and the translation below it. Add an entry to `storytelling` in `content/site.ts` (title, original title, duration, video file, narration language, date written, credit), put the MP4 (under 100 MB) and a still in `public/videos/`, and add the translations as Markdown files named after the slug:
 
 ```
 content/storytelling/a-journey-by-rickshaw.en.md
