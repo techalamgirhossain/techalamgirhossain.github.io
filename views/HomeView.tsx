@@ -149,7 +149,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       {/* ---------------------------------------------------------- skills */}
-      <Section id="skills" title={t.skills} note={t.skillsNote}>
+      <Section id="skills" title={t.skills}>
         <div className="grid gap-6 md:grid-cols-2">
           <SkillSuite
             title={skills.testing.title[locale]}
