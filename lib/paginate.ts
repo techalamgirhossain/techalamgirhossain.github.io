@@ -18,14 +18,18 @@ export interface BookLayout {
   padBottom: number;
 }
 
-/** Page size for the space available, in the 2 : 3 shape of a novel (and of the cover pictures). */
-export function bookLayout(available: number, viewportH: number): BookLayout {
+/**
+ * Page size for the space available, in the 2 : 3 shape of a novel (and of
+ * the cover pictures). `maxH` is the tallest a page may be; `full` allows
+ * the larger pages of full-screen reading.
+ */
+export function bookLayout(available: number, maxH: number, full = false): BookLayout {
   const portrait = available < 720;
-  let pageW = portrait ? Math.min(available, 480) : Math.min(Math.floor(available / 2), 470);
+  const widest = full ? 1000 : portrait ? 480 : 470;
+  let pageW = Math.min(portrait ? available : Math.floor(available / 2), widest);
   let pageH = Math.round(pageW * PAGE_RATIO);
-  const maxH = Math.max(440, viewportH - 150);
   if (pageH > maxH) {
-    pageH = maxH;
+    pageH = Math.round(maxH);
     pageW = Math.round(pageH / PAGE_RATIO);
   }
   pageW = Math.floor(pageW);
@@ -33,7 +37,7 @@ export function bookLayout(available: number, viewportH: number): BookLayout {
     portrait,
     pageW,
     pageH,
-    fontSize: Math.round(Math.min(17.5, Math.max(14.5, pageW / 27)) * 10) / 10,
+    fontSize: Math.round(Math.min(22, Math.max(14.5, pageW / 27)) * 10) / 10,
     padX: Math.round(pageW * 0.11),
     padTop: Math.round(pageH * 0.085),
     padBottom: Math.round(pageH * 0.1),
