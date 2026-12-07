@@ -19,6 +19,6 @@
         "categories:seo": ["warn", { "minScore": 0.95 }]
       }
     },
-    "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }
+    "upload": { "target": "filesystem", "outputDir": "reports/lighthouse-ci" }
   }
 }
