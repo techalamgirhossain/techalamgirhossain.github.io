@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>.b{fill:#080D16}.s{stroke:#F8FAFC}.d{fill:#60A5FA}</style>
+  <rect class="b" width="48" height="48" rx="11"/>
+  <g transform="translate(5 9)" fill="none" class="s" stroke-width="3.6" stroke-linecap="square">
+    <path d="M3 29 L11 3 L19 29"/>
+    <path d="M23 3 V29 M34 3 V29"/>
+    <path d="M6.1 19 H34"/>
+  </g>
+  <rect class="d" x="41" y="34.4" width="3.8" height="3.8"/>
+</svg>

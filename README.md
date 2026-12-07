@@ -1,184 +1,208 @@
-# Md Alamgir Hossain: portfolio
+# Alamgir Portfolio V2.0
 
-A bilingual (English and German) static portfolio site built with Next.js (App Router, static export) and Tailwind CSS. English pages are at `/`, German pages at `/de/`, and the "English / Deutsch" switch in the header links to the same page in the other language. It builds to plain HTML, CSS and JavaScript in `out/` and deploys free on Vercel, Netlify or GitHub Pages.
+**Engineering Reliability. Exploring Intelligence.**
 
-## Setup
+The personal website of Md Alamgir Hossain, Software QA & Test Automation
+Engineer and Applied AI Researcher. A new codebase, built from scratch; the
+previous site (techalamgirhossain.github.io) was used only as the source of
+verified facts and media.
 
-Requires Node.js 20 or newer.
+- English at `/`, German at `/de/`, every page in both languages
+- Dark, light and system themes
+- Static export for GitHub Pages: no server, no database, no tracking
+- Tested on every change: 67 unit tests, 113 Playwright tests including
+  axe-core scans of every page in both languages and both themes
+
+## Contents
+
+1. [Technology](#technology)
+2. [Getting started](#getting-started)
+3. [Commands](#commands)
+4. [Project structure](#project-structure)
+5. [Editing content](#editing-content)
+6. [Testing](#testing)
+7. [Deployment](#deployment)
+8. [Known limitations](#known-limitations)
+9. [Further documentation](#further-documentation)
+
+## Technology
+
+| Area | Choice |
+|---|---|
+| Framework | Next.js 16.5 (App Router, `output: 'export'`), React 19.3 |
+| Language | TypeScript 6, strict mode plus `noUncheckedIndexedAccess` |
+| Styling | Tailwind CSS 4.3 with design tokens as CSS variables (`app/globals.css`) |
+| Motion | Motion for React 15 (project filter and thesis pipeline only), CSS for the rest |
+| Icons | Lucide |
+| Articles | MDX compiled at build time, Shiki highlighting (no highlighter shipped to the browser) |
+| Fonts | Space Grotesk, Inter, JetBrains Mono, Literata, self-hosted through `next/font/local` |
+| Unit tests | Vitest 5, Testing Library, jsdom |
+| End-to-end | Playwright 1.65 |
+| Accessibility | axe-core via `@axe-core/playwright` |
+| CI/CD | GitHub Actions: CI on every branch and pull request, deploy to Pages from `main` only after CI passes |
+
+All dependency versions are pinned exactly (`.npmrc` sets `save-exact`).
+
+## Getting started
+
+Requires Node.js 22 (see `.nvmrc`).
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000, reloads as you edit
-npm run build      # writes the static site to out/
-npm run preview    # serves out/ locally to check the production build
+npm ci
+npm run dev            # http://localhost:3000
 ```
 
-## Folder structure
+The two story videos (93 MB and 70 MB) are in `public/videos/` in the
+repository. The zip package leaves them out; if they are missing, copy them
+from the `main` branch of techalamgirhossain.github.io.
 
-```
-app/                         Pages (one folder per URL). Each page.tsx is a thin
-                             wrapper that picks the language and renders a view.
-  de/                        The same pages in German
-  page.tsx                   Home: hero, about, skills, projects, experience, contact
-  projects/                  Project grid with Testing and AI/ML filter
-  projects/shoplifting-detection/   Thesis case study
-  research/                  Abstract, literature review, publications
-  creative/                  "Beyond the code": storytelling, recitations, videos
-  creative/stories/[slug]/   Reading page, one per Markdown file
-  globals.css                Colours (light and dark), typography, shared styles
-  sitemap.ts, robots.ts      Generated sitemap.xml and robots.txt
-views/                       Page layouts shared by both languages
-components/                  Reusable pieces. You should not need to edit these.
-content/
-  site.ts                    ALL structured content, in English and German: edit this file
-  stories/*.md               One Markdown file per story
-  storytelling/*.{en,de}.md  Translations shown under the Storytelling videos
-lib/
-  i18n.ts                    Fixed interface labels (buttons, headings) in both languages
-  meta.ts, stories.ts        Page metadata and Markdown loading
-public/                      Images, CV and other files served as they are
-```
+## Commands
 
-## Fill in your details
-
-Search the project for `TODO` to find every placeholder. The main ones, all in `content/site.ts`:
-
-| What | Where |
+| Command | What it does |
 |---|---|
-| Your domain (for sitemap and social previews) | `site.url` |
-| CV download | Put the PDF at `public/cv.pdf`, set `site.cvUrl` to `'/cv.pdf'`. Optional German CV: `public/cv-de.pdf` and `site.cvUrlDe` |
-| GitHub, YouTube, blog links | `contact.github`, `contact.youtube`, `contact.blog` |
-| Google Scholar profile (footer, contact section and Research page) | `contact.scholar` |
-| Contact form delivery | `contact.formEndpoint` (see below) |
-| Thesis metrics | `thesis.results` |
-| Final thesis abstract and literature topics | `research` |
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Static export to `out/` |
+| `npm run preview` | Serves `out/` like GitHub Pages does (gzip, 404.html, trailing slashes) on port 4173 |
+| `npm run lint` | ESLint (Next.js core web vitals and TypeScript rules) |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm test` | Vitest unit tests |
+| `npm run test:e2e` | Playwright end-to-end, responsive and axe tests against `out/` (build first) |
+| `npm run check:links` | Broken-link check of `out/` (add `--external` via `node scripts/check-links.mjs out --external`) |
+| `npm run verify` | Everything above in order |
+| `npm run generate:images` | Rebuilds AVIF/WebP/JPEG sizes from `assets/source/` |
+| `npm run generate:og` | Renders the Open Graph images in `public/og/` |
+| `npm run generate:cv` | Prints `/resume/` and `/de/resume/` to the CV PDFs (needs `npm run preview` running) |
 
-Empty values are safe. A link, button or player with an empty value is hidden or shown as "to be added" until you fill it in.
+Without Playwright's own browser installed you can use an existing Chrome:
+`PW_CHANNEL=chrome npm run test:e2e`. The generator scripts use the `chrome`
+channel by default; set `CHROME_PATH` to point them at another binary.
 
-## Add or change content
+## Project structure
 
-Every visible text in `content/site.ts` has an English and a German version:
+```
+app/
+  (en)/                 English pages; their layout is a root layout with lang="en"
+  (de)/de/              German pages; root layout with lang="de"
+  global-not-found.tsx  The bilingual 404 page (out/404.html)
+  globals.css           Design tokens, components, print styles
+  sitemap.ts, robots.ts
+components/
+  layout/               Root document, header, footer
+  navigation/           Language link
+  interactive/          Client components: theme, command palette, copy, video, citation, progress
+  projects/             Project card, filter, thumbnail diagrams
+  research/             Publication entry, thesis pipeline
+  sections/             Portrait, hero background, skill matrix, contact call to action
+  ui/                   Logo, primitives (headings, breadcrumbs, badges), table of contents
+content/
+  profile/              Profile, contact, languages, certifications, education, skills
+  experience/           Career entries
+  projects/             Projects and case studies, the thesis page, a template for new projects
+  publications/         Publications with verified metadata
+  creative/             Creative Studio works and story translations (Markdown)
+  insights/             Engineering Notes (MDX); empty, so the section is not built
+  legal/                Privacy policy text
+lib/
+  i18n/                 Locales, typed messages, path helpers
+  content/              Content queries, citations, cards, insights loader
+  seo/                  Metadata, JSON-LD, route list
+  utils/                Dates
+messages/en.json, de.json   Interface text
+views/                  Page layouts shared by both languages, and route definitions
+public/                 Images, icons, Open Graph images, CV PDFs, videos
+assets/source/          Original images that the optimised versions are made from
+scripts/                Static server, image, OG and CV generators, link checker, screenshots
+tests/
+  unit/                 Vitest
+  e2e/                  Playwright
+  accessibility/        axe-core
+  fixtures/             Test-only content (an example Engineering Note)
+docs/                   Architecture, content inventory, testing, deployment, legal notice template
+.github/workflows/      ci.yml, deploy.yml
+```
+
+Each page file in `app/` is a two-line wrapper. The page itself lives in
+`views/`, so English and German cannot drift apart.
+
+## Editing content
+
+All facts live in typed files under `content/`; every visible text has an
+English and a German version:
 
 ```ts
 title: { en: 'Test automation for web applications', de: 'Testautomatisierung für Webanwendungen' },
 ```
 
-Change both when you edit a text. The fixed labels of the site (navigation, buttons, section headings) are in `lib/i18n.ts`.
+The type checker and `tests/unit/content-integrity.test.ts` refuse missing
+translations, placeholder text, skill percentages, dangling project
+references and missing image files.
 
-### A project
+- **A project:** copy `content/projects/_template.ts` into
+  `content/projects/projects.ts`. Keep `published: false` until the work and
+  its links exist. Case-study sections without text are not shown.
+- **Thesis results:** fill `metrics[].value` in `content/projects/thesis.ts`
+  and update each pipeline stage's `status`. Until then the page says
+  "Evaluation pending".
+- **An Engineering Note:** add an `.mdx` file to `content/insights/` (format in
+  `content/insights/README.md`). The section, its navigation entry and its
+  sitemap entries appear with the first published note.
+- **A video:** put the MP4 in `public/videos/`, its poster in
+  `assets/source/`, add it to `scripts/optimize-images.mjs` and to
+  `content/creative/creative.ts`, then `npm run generate:images`.
+- **Interface text:** `messages/en.json` and `messages/de.json` (a unit test
+  checks that both have the same keys).
+- **CV PDFs:** generated from the web CV so they always match the site. After
+  changing experience or skills: `npm run build`, `npm run preview`, then
+  `npm run generate:cv` and build again. To use your own PDFs instead, replace
+  the files in `public/documents/` with the same names.
 
-Add a block to the `projects` list in `content/site.ts`:
+## Testing
 
-```ts
-{
-  slug: 'api-test-suite',
-  title: { en: 'API regression suite', de: 'API-Regressionstests' },
-  outcome: { en: 'One line on what came out of it.', de: 'Ein Satz zum Ergebnis.' },
-  category: 'testing',            // 'testing' or 'aiml' (drives the filter)
-  tags: { en: ['Postman', 'CI/CD'], de: ['Postman', 'CI/CD'] },
-  github: 'https://github.com/you/repo',   // '' hides the link
-  demo: '',
-  featured: true,                 // true also shows it on the home page
-},
-```
+| Suite | Count | What it covers |
+|---|---|---|
+| Unit (Vitest) | 67 | i18n parity and paths, project selection and filtering, citations (IEEE, APA, BibTeX), content integrity rules, Engineering Notes parsing, metadata and JSON-LD, dates, theme controls, copy button, command palette search, project card |
+| End-to-end (Playwright) | 38 | Home, navigation, More menu, mobile menu, breadcrumbs, language switching, hreflang, theme persistence and no-JS fallback, project filters (click and URL), every case study, thesis tabs with keyboard, pending metrics, citation copy, video click-to-play, legacy redirect, CV PDFs, email copy, skip link, Ctrl+K palette, Tab order, 404, console errors |
+| Responsive | 11 | No horizontal overflow on 9 pages at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 px; 44 px touch targets; hero fits at 320 px |
+| Accessibility (axe-core) | 64 | 15 pages × 2 languages × 2 themes, plus the open command palette, the open mobile menu, the 404 page and the home page at 390 px, against WCAG 2.0/2.1/2.2 A and AA plus best practices |
 
-### A story
+Results of the last run are in `docs/test-report.md`. Details and the manual
+checklist are in `docs/testing.md`.
 
-The creative page no longer has a tab for written stories, and the home page no longer shows a story teaser. Story pages are still built from `content/stories/` and can be linked directly; they are left out of the sitemap.
+## Deployment
 
-Add a Markdown file to `content/stories/`. The file name becomes the URL, so `content/stories/my-story.md` is published at `/creative/stories/my-story/` and `/de/creative/stories/my-story/`. A story is shown in the language it is written in on both versions of the site; only the page around it changes language. Start the file with this header:
+See `docs/deployment.md`. In short:
 
-```md
----
-title: My story
-date: 2026-12-01
-genre: Short fiction
-language: en            # en, bn or de. Bengali text gets the Bengali reading font.
-teaser: One or two sentences shown on the card.
-cover: /images/stories/my-cover.jpg     # file in public/images/stories/
-coverAlt: Describe the cover image
-featured: true          # shows this story as the teaser on the home page
----
+1. Create a new repository (for example `portfolio-v2`) and push this code.
+   In Settings › Pages, choose "GitHub Actions". The site is published at
+   `https://techalamgirhossain.github.io/portfolio-v2/` as a no-index preview,
+   while the current site stays untouched.
+2. When you are happy, move this code into
+   `techalamgirhossain.github.io` (a new branch, then merge into `main`).
+   The deploy workflow builds for the root address and publishes only if CI
+   passes.
 
-The story text starts here, in ordinary Markdown.
-```
+## Known limitations
 
-Reading time is calculated from the text. Delete `sample: true` (or the sample file) once you publish your own.
+- **Mobile Lighthouse performance** is 87 to 98 under Lighthouse's simulated
+  slow-4G phone (desktop: 100 on every page measured). The largest remaining
+  cost is the React and Next.js runtime plus the server-component payload in
+  each page. See `docs/test-report.md`.
+- **No contact form.** GitHub Pages has no server. The contact page offers the
+  email address, a copy button and a mail link instead of a form that would
+  have to fake sending.
+- **Legal notice (Impressum)** is not published: it needs a postal address. A
+  template is in `docs/legal-notice-template.md`.
+- **Engineering Notes** has no articles yet, so it is not built. The pipeline
+  is tested with a fixture.
+- **Thesis evaluation** values are pending until December 2026.
+- Items that need your confirmation are listed in `docs/content-inventory.md`.
 
-### A recitation or video
+## Further documentation
 
-Upload it to YouTube or Vimeo, then add an entry to `recitations` or `videos` in `content/site.ts`:
-
-```ts
-{
-  title: { en: 'Title of the piece', de: 'Titel des Stücks' },
-  author: { en: 'Name of the poet', de: 'Name des Dichters' },
-  language: { en: 'Bengali', de: 'Bengalisch' },
-  duration: '3:42',
-  embed: { provider: 'youtube', id: 'VIDEO_ID' },   // the part after v= in the URL
-  transcriptUrl: '',   // optional link to the text
-},
-```
-
-For videos use `tools: { en: 'What you made it with', de: 'Womit es erstellt wurde' }` and `captions: true` if the video has captions. Players load only when a visitor presses play.
-
-A video can also be stored on the site itself instead of YouTube or Vimeo. Put the MP4 (under 100 MB, GitHub's file limit) and a still image in `public/videos/`, then use:
-
-```ts
-{
-  slug: 'my-video',               // link: /creative/#my-video
-  title: { en: 'Title', de: 'Titel' },
-  duration: '3:00',
-  tools: { en: '', de: '' },      // empty hides the "Made with" line
-  embed: { provider: 'file', id: '/videos/my-video.mp4', poster: '/videos/my-video-poster.jpg' },
-  captions: false,
-  description: { en: ['Paragraph one', 'Paragraph two'], de: ['Absatz eins', 'Absatz zwei'] },
-  featured: true,                 // also shows the video on the home page
-},
-```
-
-### A story told on video (Storytelling tab)
-
-The first tab of the creative page lists stories told on video, numbered, as "1. Title (duration)". The title opens the story's own page at `/creative/storytelling/<slug>/`, with the video first and the translation below it as a book: covers, pages that turn with a page sound (made in the browser, no audio file), and a "Read as plain text" switch. The pages are laid out to fit the screen, one page at a time on phones. Add an entry to `storytelling` in `content/site.ts` (title, original title, duration, video file, narration language, date written, credit), put the MP4 (under 100 MB) and a still in `public/videos/`, and add the translations as Markdown files named after the slug:
-
-```
-content/storytelling/a-journey-by-rickshaw.en.md
-content/storytelling/a-journey-by-rickshaw.de.md
-```
-
-Each page shows the translation in its own language, with a button to switch to the other one. The reading time is calculated from the text. A line break inside a paragraph is kept. Translations are set in Literata, a typeface made for long reading on screens.
-
-### Skills, experience, education
-
-Edit the `skills`, `experience`, `education` and `certifications` lists in `content/site.ts`.
-
-### Colours and fonts
-
-Colours are CSS variables at the top of `app/globals.css`, with one set for light mode and one for dark. Fonts are set in `tailwind.config.js`.
-
-## Contact form
-
-A static site has no server, so the form needs a form service:
-
-1. Create a free form at https://formspree.io.
-2. Paste its endpoint into `contact.formEndpoint` in `content/site.ts`.
-
-Until then, the form opens the visitor's email app with their message filled in.
-
-## Deploy
-
-**Vercel:** push the project to GitHub, import the repository at vercel.com, and accept the defaults.
-
-**Netlify:** import the repository, set the build command to `npm run build` and the publish directory to `out`.
-
-**GitHub Pages:** the workflow in `.github/workflows/deploy.yml` builds and publishes on every push to `main`. In the repository, open Settings, then Pages, and set Source to "GitHub Actions". A repository named `username.github.io` is served at `https://username.github.io`; any other repository name is served at `https://username.github.io/repository-name`. The workflow detects which one applies.
-
-After deploying, set `site.url` in `content/site.ts` to the live address and deploy again so the sitemap and social previews point to the right place.
-
-## Accessibility and performance
-
-- Semantic landmarks, a skip link, visible keyboard focus, and labelled controls throughout.
-- Colour pairs meet WCAG AA contrast in both themes. Gold is used for text only in its darker (light mode) or lighter (dark mode) variant.
-- Light and dark follow the visitor's system setting automatically and switch when it changes. There is no manual toggle. Fade-in is disabled when the visitor prefers reduced motion.
-- Fonts are self-hosted, the portrait is served as WebP with a JPEG fallback, and images below the first screen load lazily.
-- Add captions on YouTube for each video and a `transcriptUrl` for each recitation where you can.
+- `docs/architecture.md`: decisions and the reasons for them
+- `docs/content-inventory.md`: where every fact came from, what changed, what needs confirmation
+- `docs/design-system.md`: colours, type, layout, the logo
+- `docs/testing.md`: strategy, how to run, manual checks
+- `docs/test-report.md`: results of the last run
+- `docs/deployment.md`: preview and go-live steps
+- `docs/legal-notice-template.md`: Impressum template

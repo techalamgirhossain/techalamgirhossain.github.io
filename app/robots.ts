@@ -1,9 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { site } from '@/content/site';
+import { IS_PREVIEW, absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
-  const base = site.url.replace(/\/$/, '') + (process.env.NEXT_PUBLIC_BASE_PATH ?? '');
-  return { rules: { userAgent: '*', allow: '/' }, sitemap: `${base}/sitemap.xml` };
+  return {
+    rules: [IS_PREVIEW ? { userAgent: '*', disallow: '/' } : { userAgent: '*', allow: '/' }],
+    sitemap: absoluteUrl('/sitemap.xml'),
+  };
 }

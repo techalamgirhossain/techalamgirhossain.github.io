@@ -1,0 +1,429 @@
+{
+  "meta": {
+    "siteName": "Md Alamgir Hossain",
+    "homeTitle": "Md Alamgir Hossain | Software-QA-Engineer & Forschung in angewandter KI",
+    "homeDescription": "Das berufliche Portfolio von Md Alamgir Hossain: ISTQB-zertifizierter Softwaretester und Forscher für angewandte KI in Deutschland, mit Schwerpunkt auf Testautomatisierung, Computer Vision und wissenschaftlichem Arbeiten.",
+    "ogAlt": "Md Alamgir Hossain. Engineering Reliability. Exploring Intelligence."
+  },
+  "a11y": {
+    "skip": "Zum Inhalt springen",
+    "mainNav": "Hauptnavigation",
+    "footerNav": "Fußzeile",
+    "breadcrumb": "Brotkrumennavigation",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "moreOpen": "Weitere Seiten",
+    "external": "(öffnet in einem neuen Tab)",
+    "backToTop": "Nach oben",
+    "home": "Startseite",
+    "onThisPage": "Auf dieser Seite",
+    "languageSwitch": "Diese Seite auf Englisch lesen",
+    "socialLinks": "Profile"
+  },
+  "nav": {
+    "home": "Start",
+    "about": "Über mich",
+    "experience": "Erfahrung",
+    "projects": "Projekte",
+    "research": "Forschung",
+    "contact": "Kontakt",
+    "more": "Mehr",
+    "creative": "Creative Studio",
+    "insights": "Engineering Notes",
+    "resume": "Lebenslauf",
+    "privacy": "Datenschutz",
+    "downloadCv": "Lebenslauf herunterladen",
+    "cv": "Lebenslauf"
+  },
+  "theme": {
+    "legend": "Farbschema",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System",
+    "cycle": "Farbschema: {current}. Wechseln zu {next}."
+  },
+  "command": {
+    "open": "Schnellnavigation",
+    "title": "Schnellnavigation",
+    "placeholder": "Seite oder Aktion eingeben",
+    "empty": "Kein Treffer. Versuchen Sie einen Seitennamen wie Projekte.",
+    "pages": "Seiten",
+    "actions": "Aktionen",
+    "copyEmail": "E-Mail-Adresse kopieren",
+    "emailCopied": "E-Mail-Adresse kopiert",
+    "otherLanguage": "Diese Seite auf Englisch lesen",
+    "themeLight": "Zum hellen Farbschema wechseln",
+    "themeDark": "Zum dunklen Farbschema wechseln",
+    "themeSystem": "Dem Systemfarbschema folgen",
+    "downloadCv": "Lebenslauf herunterladen (PDF)",
+    "hint": "Mit den Pfeiltasten auswählen, mit Enter öffnen, mit Esc schließen.",
+    "results": "{count} Treffer",
+    "close": "Schließen"
+  },
+  "common": {
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen. Bitte den Text markieren und manuell kopieren.",
+    "present": "heute",
+    "email": "E-Mail",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "scholar": "Google Scholar",
+    "location": "Standort",
+    "availability": "Verfügbarkeit",
+    "status": "Status",
+    "period": "Zeitraum",
+    "context": "Rahmen",
+    "stack": "Technologie",
+    "contribution": "Mein Beitrag",
+    "caseStudy": "Zur Fallstudie",
+    "publication": "Zur Veröffentlichung",
+    "github_repo": "Quellcode",
+    "demo": "Live-Demo",
+    "evaluationPending": "Evaluation ausstehend",
+    "minutesRead": "{minutes} Min. Lesezeit",
+    "back": "Zurück zu {page}",
+    "lastUpdated": "Zuletzt aktualisiert",
+    "playVideo": "{title} abspielen",
+    "duration": "Dauer",
+    "aiDisclosure": "Entstehung",
+    "related": "Verwandt"
+  },
+  "status": {
+    "planned": "Geplant",
+    "in-progress": "In Arbeit",
+    "completed": "Abgeschlossen",
+    "published": "Veröffentlicht"
+  },
+  "categories": {
+    "all": "Alle Projekte",
+    "quality-assurance": "Software-Qualitätssicherung",
+    "test-automation": "Testautomatisierung",
+    "artificial-intelligence": "Künstliche Intelligenz",
+    "computer-vision": "Computer Vision",
+    "research": "Forschung",
+    "creative-technology": "Kreative Technologie"
+  },
+  "skills": {
+    "professional": "Beruflich",
+    "academic": "Akademisch",
+    "developing": "Im Aufbau",
+    "legendTitle": "Wo ich jede Fähigkeit eingesetzt habe",
+    "professionalText": "in einer bezahlten Stelle eingesetzt",
+    "academicText": "in der Abschlussarbeit, der IEEE-Veröffentlichung oder im Studium eingesetzt",
+    "developingText": "lerne ich gerade",
+    "unlabelledText": "Ohne Markierung: ebenfalls im Lebenslauf aufgeführt",
+    "usedIn": "Eingesetzt in"
+  },
+  "home": {
+    "exploreWork": "Meine Arbeit ansehen",
+    "scroll": "Scrollen",
+    "credibilityLabel": "Qualifikationen",
+    "credibility": {
+      "istqb": "ISTQB Certified Tester, Foundation Level 4.0",
+      "ieee": "IEEE-Konferenzbeitrag, ICAIBD 2021",
+      "masters": "M.Sc. Information Engineering and Computer Science, Hochschule Rhein-Waal",
+      "international": "QA-Erfahrung in Bangladesch und Deutschland",
+      "research": "Masterarbeit in Computer Vision mit einem Praxispartner"
+    },
+    "pillars": {
+      "title": "Vier Disziplinen, eine Arbeitsweise",
+      "lede": "Das Testen hat mich gelehrt zu fragen, wie Dinge versagen. Die Forschung, es zu messen. Das Schreiben, es zu erklären.",
+      "qa": {
+        "title": "Software-Qualitätssicherung",
+        "text": "Testdesign, manuelle und automatisierte Tests, API-Prüfungen und Defektmanagement, von meiner ersten QA-Stelle in Dhaka bis zur Testautomatisierung in Deutschland.",
+        "items": [
+          "Funktionstests",
+          "Regressionstests",
+          "Testautomatisierung",
+          "API-Tests",
+          "Softwarezuverlässigkeit"
+        ],
+        "link": "Projekte zur Qualitätssicherung"
+      },
+      "ai": {
+        "title": "Künstliche Intelligenz",
+        "text": "Computer Vision und Deep Learning auf echten Videodaten: Erkennung, Tracking und Verhaltensanalyse in meiner Masterarbeit.",
+        "items": [
+          "Computer Vision",
+          "Machine Learning",
+          "Deep Learning",
+          "Intelligente Systeme"
+        ],
+        "link": "Zum Masterarbeitsprojekt"
+      },
+      "research": {
+        "title": "Wissenschaftliches Arbeiten",
+        "text": "Ein IEEE-Konferenzbeitrag aus meiner Bachelorarbeit und eine Masterarbeit, die auf Forschungsfragen und Experimenten aufbaut.",
+        "items": [
+          "IEEE-Veröffentlichung",
+          "Masterarbeit",
+          "Experimentelle Methodik",
+          "Wissenschaftliches Schreiben"
+        ],
+        "link": "Forschung und Veröffentlichungen"
+      },
+      "creative": {
+        "title": "Creative Studio",
+        "text": "Geschichten auf Bengalisch, ein Roman als Mitautor und KI-animierte Kurzfilme, von mir geschrieben und erzählt.",
+        "items": [
+          "Kreatives Schreiben",
+          "Storytelling",
+          "KI-animierte Filme"
+        ],
+        "link": "Zum Creative Studio"
+      }
+    },
+    "projects": {
+      "title": "Ausgewählte Arbeiten",
+      "lede": "Zu jedem Projekt: was ich gemacht habe, womit es gebaut ist und wie der Stand ist.",
+      "all": "Alle Projekte"
+    },
+    "experience": {
+      "title": "Erfahrung",
+      "lede": "Qualitätssicherung in Dhaka und Mülheim an der Ruhr, jetzt Forschung in Computer Vision.",
+      "all": "Gesamte Erfahrung"
+    },
+    "thesis": {
+      "kicker": "Zentrales Forschungsprojekt",
+      "cta": "Zur Forschungsarbeit",
+      "pipelineLabel": "Von der Kamera bis zum Menschen, der entscheidet"
+    },
+    "expertise": {
+      "title": "Technische Kompetenzen",
+      "lede": "Keine Prozentwerte. Zu jeder Fähigkeit steht, wo ich sie eingesetzt habe.",
+      "all": "Kompetenzen im Detail"
+    },
+    "research": {
+      "title": "Forschung und Veröffentlichungen",
+      "lede": "Veröffentlichte Arbeiten und die Fragen, an denen ich gerade arbeite.",
+      "all": "Forschung im Überblick"
+    },
+    "creative": {
+      "title": "Creative Studio by Alamgir",
+      "lede": "Geschichten und KI-animierte Filme. Dieselbe Gewohnheit wie beim Testen: sich vorzustellen, wie es anders kommen könnte.",
+      "all": "Zum Creative Studio"
+    }
+  },
+  "contactCta": {
+    "title": "Lassen Sie uns etwas Zuverlässiges und Intelligentes bauen.",
+    "text": "Ich suche ab Februar 2027 Stellen in QA und Testautomatisierung oder in Computer Vision und Machine Learning, deutschlandweit.",
+    "write": "Schreiben Sie mir",
+    "copyEmail": "E-Mail-Adresse kopieren"
+  },
+  "about": {
+    "title": "Über mich",
+    "metaTitle": "Über Md Alamgir Hossain",
+    "metaDescription": "Von manueller QA in Dhaka zu Testautomatisierung und Computer-Vision-Forschung in Deutschland: Werdegang, Ziele und Arbeitssprachen von Md Alamgir Hossain.",
+    "lede": "Softwaretester von Beruf, Computer-Vision-Forscher in der Masterarbeit, Geschichtenerzähler aus Gewohnheit.",
+    "bio": [
+      "Angefangen habe ich als QA Engineer bei Luminous Labs in Dhaka, wo ich die Testfälle geschrieben und ausgeführt habe, die entscheiden, ob ein Release fertig ist. Nach einem Bachelor in Software Engineering, dessen Abschlussarbeit später zu einem IEEE-Konferenzbeitrag wurde, bin ich für den Master in Information Engineering and Computer Science an der Hochschule Rhein-Waal nach Deutschland gekommen.",
+      "Neben dem Studium habe ich als Werkstudent in der Logistik gearbeitet, wo die Prüfung von Aufträgen und Sendungen vor dem Versand eine eigene Form der Qualitätskontrolle war. 2026 kam ich als QA-Praktikant zu Backpunkt Management IT Solutions und habe dort Testautomatisierung mit Playwright und Selenium, API-Tests und CI/CD-basierte Testprozesse hinzugenommen.",
+      "Meine Masterarbeit im selben Unternehmen führt mich in die Computer Vision: ein KI-basiertes Videoüberwachungssystem, das Ladendiebstahl in Echtzeit erkennt, entwickelt mit YOLO, DeepSORT und 3D-CNNs und für den Einsatz auf Edge-Geräten optimiert.",
+      "Außerdem schreibe ich Belletristik. 2020 erschien ein bengalischer Roman, an dem ich als Mitautor beteiligt war. Die Gewohnheit, mir vorzustellen, wie eine Geschichte schiefgehen könnte, hilft mir auch beim Testdesign."
+    ],
+    "goalsTitle": "Was ich suche",
+    "journeyTitle": "Der Weg bisher",
+    "languagesTitle": "Sprachen",
+    "certificationsTitle": "Zertifizierungen",
+    "expertiseTitle": "Technische Kompetenzen",
+    "native": "Muttersprache",
+    "certificate": "Zertifikat",
+    "selfAssessed": "Selbsteinschätzung"
+  },
+  "experience": {
+    "title": "Erfahrung",
+    "metaTitle": "Erfahrung",
+    "metaDescription": "Beruflicher Werdegang von Md Alamgir Hossain: Masterarbeit in Computer Vision, QA-Praktikum mit Testautomatisierung, manuelle QA bei Luminous Labs sowie Ausbildung und Zertifizierungen.",
+    "lede": "Zuerst Qualitätssicherung, jetzt Forschung in Computer Vision. Zeiträume, Aufgaben und Werkzeuge zu jeder Stelle.",
+    "engineering": "Engineering und Forschung",
+    "other": "Weitere Erfahrung",
+    "otherLede": "Werkstudentenstellen während des Masterstudiums. In beiden ging es darum, Fehler zu finden, bevor etwas das Haus verlässt.",
+    "responsibilities": "Aufgaben",
+    "achievements": "Ergebnisse",
+    "tools": "Werkzeuge",
+    "related": "Zugehöriges Projekt",
+    "educationTitle": "Ausbildung",
+    "certificationsTitle": "Zertifizierungen",
+    "completed": "Abgeschlossen",
+    "inProgress": "Laufend",
+    "thesis": "Abschlussarbeit",
+    "thesisTopic": "Thema der Abschlussarbeit",
+    "focus": "Schwerpunkte",
+    "kind": {
+      "research": "Abschlussarbeit",
+      "internship": "Praktikum",
+      "working-student": "Werkstudent",
+      "employment": "Festanstellung"
+    }
+  },
+  "projects": {
+    "title": "Projekte",
+    "metaTitle": "Projekte",
+    "metaDescription": "Testautomatisierung, manuelle QA, Computer Vision und Forschung: Projekte von Md Alamgir Hossain mit Fallstudien.",
+    "lede": "Qualitätssicherung, Computer Vision und Forschung. Zu jedem Projekt stehen Status, meine Rolle und die eingesetzte Technologie.",
+    "filterLabel": "Projekte nach Kategorie filtern",
+    "showing": "{count} von {total} Projekten",
+    "noResults": "In dieser Kategorie gibt es noch kein Projekt. Mit „Alle Projekte“ sehen Sie alles."
+  },
+  "caseStudy": {
+    "sections": {
+      "introduction": "Einführung",
+      "problem": "Problemstellung",
+      "objectives": "Ziele",
+      "role": "Meine Rolle und Aufgaben",
+      "architecture": "Architektur",
+      "stack": "Technologie",
+      "methodology": "Vorgehen",
+      "challenges": "Technische Herausforderungen",
+      "decisions": "Technische Entscheidungen",
+      "screenshots": "Screenshots",
+      "source": "Quellcode",
+      "testing": "Tests",
+      "results": "Ergebnisse",
+      "limitations": "Grenzen",
+      "future": "Weiterentwicklung"
+    },
+    "overview": "Überblick",
+    "allProjects": "Alle Projekte"
+  },
+  "thesis": {
+    "metaTitle": "KI-basierte Diebstahlerkennung im Einzelhandel (Masterarbeit)",
+    "metaDescription": "Masterarbeit von Md Alamgir Hossain: Ladendiebstahlerkennung in Echtzeit mit YOLO, DeepSORT und 3D-CNNs auf Edge-Hardware. Pipeline, Forschungsfragen, Evaluationsplan, Datenschutz und Ethik.",
+    "kicker": "Masterarbeit",
+    "officialTitle": "Offizieller Titel",
+    "academicDetails": "Eckdaten",
+    "motivation": "Motivation und Problemstellung",
+    "questions": "Forschungsfragen",
+    "pipeline": "Pipeline",
+    "pipelineLede": "Sieben Stufen vom Kamerastream bis zum Menschen, der entscheidet. Wählen Sie eine Stufe für Details.",
+    "statusLegend": "Stand jeder Stufe",
+    "statusDesigned": "Konzipiert",
+    "statusInDevelopment": "In Entwicklung",
+    "statusImplemented": "Implementiert",
+    "statusValidated": "Validiert",
+    "technologies": "Was jede Technologie leistet",
+    "evaluation": "Evaluation",
+    "evaluationLede": "Die Kennzahlen, an denen das System gemessen wird. Werte erscheinen hier erst, wenn sie gemessen sind.",
+    "literature": "Literaturrecherche",
+    "dataset": "Herausforderungen bei den Daten",
+    "considerations": "Datenschutz, Ethik und menschliche Prüfung",
+    "limitations": "Grenzen",
+    "status": "Aktueller Stand",
+    "stage": "Stufe {n} von {total}"
+  },
+  "research": {
+    "title": "Forschung",
+    "metaTitle": "Forschung und Veröffentlichungen",
+    "metaDescription": "Forschung von Md Alamgir Hossain: ein Beitrag auf der IEEE ICAIBD 2021 über soziale Medien und die Bewegung für Verkehrssicherheit in Bangladesch sowie eine Masterarbeit zur Echtzeit-Diebstahlerkennung mit Computer Vision.",
+    "lede": "Von Social-Media-Daten zu Computer Vision: Fragen danach, wie Menschen sich verhalten und wie man das zuverlässig misst.",
+    "interestsTitle": "Forschungsinteressen",
+    "interests": [
+      "Computer Vision für reale Videodaten",
+      "Multi-Object-Tracking und Verhaltenserkennung",
+      "Deep Learning auf Edge-Hardware",
+      "Testen und Evaluieren von Machine-Learning-Systemen",
+      "Analyse von Social-Media-Daten"
+    ],
+    "publicationsTitle": "Veröffentlichungen",
+    "thesesTitle": "Abschlussarbeiten",
+    "mastersThesis": "Masterarbeit",
+    "bachelorsThesis": "Bachelorarbeit",
+    "ongoingTitle": "Laufende Forschung",
+    "methodTitle": "Forschungsansatz",
+    "method": [
+      "Die Literatur sichten, um zu sehen, welche Methoden es gibt und wo sie an Grenzen stoßen.",
+      "Das System bauen und Experimente entwerfen, die es unter realistischen Bedingungen prüfen.",
+      "Mit festgelegten Kennzahlen auf benannten Daten und benannter Hardware evaluieren.",
+      "Die Ergebnisse dokumentieren, einschließlich der Grenzen."
+    ],
+    "profilesTitle": "Profile",
+    "readThesis": "Zur Masterarbeit"
+  },
+  "publication": {
+    "authors": "Autoren",
+    "venue": "Erschienen in",
+    "conference": "Konferenz",
+    "year": "Jahr",
+    "pages": "Seiten",
+    "doi": "DOI",
+    "summary": "Zusammenfassung",
+    "summaryNote": "Für diese Website verfasste Zusammenfassung. Das vollständige Abstract steht auf IEEE Xplore.",
+    "contribution": "Beitrag",
+    "keywords": "Schlagwörter",
+    "cite": "Zitieren",
+    "citationFormat": "Zitierformat",
+    "copyCitation": "Zitation kopieren",
+    "viewOnIeee": "Auf IEEE Xplore ansehen",
+    "basedOn": "Grundlage"
+  },
+  "creative": {
+    "title": "Creative Studio by Alamgir",
+    "metaTitle": "Creative Studio",
+    "metaDescription": "Geschichten, ein bengalischer Roman als Mitautor und KI-animierte Kurzfilme von Md Alamgir Hossain (Alamgir Jony).",
+    "lede": "Geschichten und Kurzfilme, mit derselben Sorgfalt gemacht wie Software.",
+    "worksTitle": "Filme und Geschichten",
+    "creditsTitle": "Schreiben",
+    "watch": "Ansehen und lesen",
+    "narration": "Erzählung",
+    "written": "Geschrieben",
+    "originalTitle": "Originaltitel",
+    "translationTitle": "Die Geschichte auf Deutsch",
+    "readingTime": "{minutes} Min. Lesezeit",
+    "videoNote": "Das Video wird erst geladen, wenn Sie auf Abspielen drücken.",
+    "allWorks": "Creative Studio",
+    "credit": "Mitwirkende",
+    "videoUnsupported": "Ihr Browser kann dieses Video nicht abspielen. Laden Sie es stattdessen herunter."
+  },
+  "resume": {
+    "title": "Lebenslauf",
+    "metaTitle": "Lebenslauf",
+    "metaDescription": "Lebenslauf von Md Alamgir Hossain: Software-QA und Testautomatisierung, Computer-Vision-Forschung, Ausbildung, Zertifizierungen, Veröffentlichungen und Sprachen. Als PDF auf Deutsch und Englisch.",
+    "lede": "Das Wichtigste auf einen Blick. Als PDF herunterladen oder ausdrucken.",
+    "downloadEn": "Lebenslauf herunterladen (Englisch, PDF)",
+    "downloadDe": "Lebenslauf herunterladen (Deutsch, PDF)",
+    "print": "Diese Seite drucken",
+    "summaryTitle": "Profil",
+    "experienceTitle": "Berufserfahrung",
+    "skillsTitle": "Kenntnisse",
+    "educationTitle": "Ausbildung",
+    "certificationsTitle": "Zertifizierungen",
+    "publicationsTitle": "Veröffentlichungen",
+    "languagesTitle": "Sprachen",
+    "contactTitle": "Kontakt"
+  },
+  "contact": {
+    "title": "Lassen Sie uns etwas Zuverlässiges und Intelligentes bauen.",
+    "metaTitle": "Kontakt",
+    "metaDescription": "Kontakt zu Md Alamgir Hossain für Stellen in QA, Testautomatisierung, Computer Vision oder Machine Learning in Deutschland ab Februar 2027.",
+    "lede": "Am schnellsten erreichen Sie mich per E-Mail, ob es um eine Stelle, Forschung oder eine Zusammenarbeit geht.",
+    "emailTitle": "E-Mail",
+    "profilesTitle": "Profile",
+    "detailsTitle": "Eckdaten",
+    "openMail": "Im E-Mail-Programm öffnen"
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "metaTitle": "Datenschutzerklärung",
+    "metaDescription": "Wie diese Website mit personenbezogenen Daten umgeht: statisches Hosting auf GitHub Pages, keine Cookies, keine Analyse, kein Tracking."
+  },
+  "insights": {
+    "title": "Engineering Notes",
+    "metaTitle": "Engineering Notes",
+    "metaDescription": "Notizen von Md Alamgir Hossain zu Softwaretests, Testautomatisierung, Qualitätssicherung von KI und Computer Vision.",
+    "lede": "Notizen zu Tests, Automatisierung und der Qualität von Machine-Learning-Systemen.",
+    "published": "Veröffentlicht",
+    "updated": "Aktualisiert",
+    "related": "Weitere Notizen",
+    "allNotes": "Alle Notizen"
+  },
+  "footer": {
+    "colophon": "Gebaut mit Next.js und TypeScript. Bei jeder Änderung getestet mit Playwright, Vitest und axe-core.",
+    "source": "Quellcode",
+    "rights": "Alle Inhalte © {year} Md Alamgir Hossain."
+  },
+  "legacy": {
+    "moved": "Diese Seite ist umgezogen.",
+    "continue": "Weiter zur neuen Seite"
+  }
+}
