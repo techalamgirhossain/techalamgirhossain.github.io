@@ -1,0 +1,429 @@
+{
+  "meta": {
+    "siteName": "Md Alamgir Hossain",
+    "homeTitle": "Md Alamgir Hossain | Software QA Engineer & Applied AI Researcher",
+    "homeDescription": "Explore the professional portfolio of Md Alamgir Hossain, an ISTQB-certified software testing professional and applied AI researcher specializing in test automation, computer vision and scientific research in Germany.",
+    "ogAlt": "Md Alamgir Hossain. Engineering Reliability. Exploring Intelligence."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "mainNav": "Main",
+    "footerNav": "Footer",
+    "breadcrumb": "Breadcrumb",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "moreOpen": "More pages",
+    "external": "(opens in a new tab)",
+    "backToTop": "Back to top",
+    "home": "Home page",
+    "onThisPage": "On this page",
+    "languageSwitch": "Read this page in German",
+    "socialLinks": "Profiles"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "research": "Research",
+    "contact": "Contact",
+    "more": "More",
+    "creative": "Creative Studio",
+    "insights": "Engineering Notes",
+    "resume": "Resume",
+    "privacy": "Privacy",
+    "downloadCv": "Download CV",
+    "cv": "CV"
+  },
+  "theme": {
+    "legend": "Colour theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "cycle": "Colour theme: {current}. Switch to {next}."
+  },
+  "command": {
+    "open": "Quick navigation",
+    "title": "Quick navigation",
+    "placeholder": "Type a page or action",
+    "empty": "Nothing matches. Try a page name such as Projects.",
+    "pages": "Pages",
+    "actions": "Actions",
+    "copyEmail": "Copy email address",
+    "emailCopied": "Email address copied",
+    "otherLanguage": "Read this page in German",
+    "themeLight": "Switch to light theme",
+    "themeDark": "Switch to dark theme",
+    "themeSystem": "Follow the system theme",
+    "downloadCv": "Download CV (PDF)",
+    "hint": "Use the arrow keys to choose, Enter to open, Esc to close.",
+    "results": "{count} results",
+    "close": "Close"
+  },
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed. Select the text and copy it manually.",
+    "present": "present",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "scholar": "Google Scholar",
+    "location": "Location",
+    "availability": "Availability",
+    "status": "Status",
+    "period": "Period",
+    "context": "Context",
+    "stack": "Technology",
+    "contribution": "My contribution",
+    "caseStudy": "Read the case study",
+    "publication": "Read the publication",
+    "github_repo": "Source code",
+    "demo": "Live demo",
+    "evaluationPending": "Evaluation pending",
+    "minutesRead": "{minutes} min read",
+    "back": "Back to {page}",
+    "lastUpdated": "Last updated",
+    "playVideo": "Play {title}",
+    "duration": "Duration",
+    "aiDisclosure": "How it was made",
+    "related": "Related"
+  },
+  "status": {
+    "planned": "Planned",
+    "in-progress": "In progress",
+    "completed": "Completed",
+    "published": "Published"
+  },
+  "categories": {
+    "all": "All projects",
+    "quality-assurance": "Software Quality Assurance",
+    "test-automation": "Test Automation",
+    "artificial-intelligence": "Artificial Intelligence",
+    "computer-vision": "Computer Vision",
+    "research": "Research",
+    "creative-technology": "Creative Technology"
+  },
+  "skills": {
+    "professional": "Professional",
+    "academic": "Academic",
+    "developing": "Developing",
+    "legendTitle": "Where each skill was applied",
+    "professionalText": "used in a paid role",
+    "academicText": "used in the thesis, the IEEE paper or coursework",
+    "developingText": "being learned now",
+    "unlabelledText": "No mark: also listed on my CV",
+    "usedIn": "Used in"
+  },
+  "home": {
+    "exploreWork": "Explore my work",
+    "scroll": "Scroll",
+    "credibilityLabel": "Credentials",
+    "credibility": {
+      "istqb": "ISTQB Certified Tester, Foundation Level 4.0",
+      "ieee": "IEEE conference paper, ICAIBD 2021",
+      "masters": "MSc Information Engineering and Computer Science, Hochschule Rhein-Waal",
+      "international": "QA experience in Bangladesh and Germany",
+      "research": "Computer vision master’s thesis with an industry partner"
+    },
+    "pillars": {
+      "title": "Four disciplines, one way of working",
+      "lede": "Testing taught me to ask how things fail. Research taught me to measure it. Writing taught me to explain it.",
+      "qa": {
+        "title": "Software quality engineering",
+        "text": "Test design, manual and automated testing, API checks and defect management, from my first QA role in Dhaka to test automation in Germany.",
+        "items": [
+          "Functional testing",
+          "Regression testing",
+          "Test automation",
+          "API testing",
+          "Software reliability"
+        ],
+        "link": "Quality engineering projects"
+      },
+      "ai": {
+        "title": "Artificial intelligence",
+        "text": "Computer vision and deep learning on real-world video: detection, tracking and behaviour recognition in my master’s thesis.",
+        "items": [
+          "Computer vision",
+          "Machine learning",
+          "Deep learning",
+          "Intelligent systems"
+        ],
+        "link": "The thesis project"
+      },
+      "research": {
+        "title": "Scientific research",
+        "text": "An IEEE conference paper from my bachelor’s thesis, and a master’s thesis built around research questions and experiments.",
+        "items": [
+          "IEEE publication",
+          "Master’s thesis",
+          "Experimental methodology",
+          "Scientific writing"
+        ],
+        "link": "Research and publications"
+      },
+      "creative": {
+        "title": "Creative Studio",
+        "text": "Stories in Bengali, a co-authored novel and AI-animated short films, written and narrated by me.",
+        "items": [
+          "Creative writing",
+          "Storytelling",
+          "AI-animated films"
+        ],
+        "link": "Visit the Creative Studio"
+      }
+    },
+    "projects": {
+      "title": "Selected work",
+      "lede": "Each project lists what I did, what it was built with and its current status.",
+      "all": "All projects"
+    },
+    "experience": {
+      "title": "Experience",
+      "lede": "Quality assurance in Dhaka and Mülheim an der Ruhr, now computer vision research.",
+      "all": "Full experience"
+    },
+    "thesis": {
+      "kicker": "Flagship research project",
+      "cta": "Explore the research",
+      "pipelineLabel": "From camera to a person who decides"
+    },
+    "expertise": {
+      "title": "Technical expertise",
+      "lede": "No percentages. Each skill says where I applied it.",
+      "all": "Skills in detail"
+    },
+    "research": {
+      "title": "Research and publications",
+      "lede": "Published work and the questions I am working on now.",
+      "all": "Research overview"
+    },
+    "creative": {
+      "title": "Creative Studio by Alamgir",
+      "lede": "Stories and AI-animated films. The same habit as testing: imagining how things could go differently.",
+      "all": "Enter the Creative Studio"
+    }
+  },
+  "contactCta": {
+    "title": "Let’s Build Something Reliable and Intelligent.",
+    "text": "I am looking for QA and test automation roles, or computer vision and machine learning roles, across Germany from February 2027.",
+    "write": "Write to me",
+    "copyEmail": "Copy email address"
+  },
+  "about": {
+    "title": "About",
+    "metaTitle": "About Md Alamgir Hossain",
+    "metaDescription": "From manual QA in Dhaka to test automation and computer vision research in Germany: the background, goals and working languages of Md Alamgir Hossain.",
+    "lede": "Software tester by profession, computer vision researcher by thesis, storyteller by habit.",
+    "bio": [
+      "I started as a QA engineer at Luminous Labs in Dhaka, writing and running the test cases that decide whether a release is ready. After a bachelor’s degree in software engineering, with a thesis that later became an IEEE conference paper, I moved to Germany for a master’s degree in Information Engineering and Computer Science at Hochschule Rhein-Waal.",
+      "Alongside my studies I worked as a working student in logistics, where checking orders and shipments before they left the building was its own kind of quality control. In 2026 I joined Backpunkt Management IT Solutions as a QA intern and added test automation with Playwright and Selenium, API testing and CI/CD-based test processes.",
+      "My master’s thesis, written at the same company, takes me into computer vision: an AI-based video surveillance system that detects shoplifting in real time, built with YOLO, DeepSORT and 3D-CNNs and optimised for edge deployment.",
+      "I also write fiction. A co-authored Bengali novel was published in 2020, and the habit of imagining how a story could go wrong turns out to be useful for test design."
+    ],
+    "goalsTitle": "What I am looking for",
+    "journeyTitle": "The path so far",
+    "languagesTitle": "Languages",
+    "certificationsTitle": "Certifications",
+    "expertiseTitle": "Technical expertise",
+    "native": "Native",
+    "certificate": "Certificate",
+    "selfAssessed": "Self-assessed"
+  },
+  "experience": {
+    "title": "Experience",
+    "metaTitle": "Experience",
+    "metaDescription": "Career timeline of Md Alamgir Hossain: computer vision thesis research, QA internship with test automation, manual QA at Luminous Labs, plus education and certifications.",
+    "lede": "Quality assurance first, computer vision research now. Dates, responsibilities and tools for every role.",
+    "engineering": "Engineering and research",
+    "other": "Other experience",
+    "otherLede": "Working student jobs during my master’s studies. Both were about catching errors before they left the building.",
+    "responsibilities": "What I did",
+    "achievements": "Results",
+    "tools": "Tools",
+    "related": "Related project",
+    "educationTitle": "Education",
+    "certificationsTitle": "Certifications",
+    "completed": "Completed",
+    "inProgress": "In progress",
+    "thesis": "Thesis",
+    "thesisTopic": "Thesis topic",
+    "focus": "Focus",
+    "kind": {
+      "research": "Thesis research",
+      "internship": "Internship",
+      "working-student": "Working student",
+      "employment": "Employment"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "metaTitle": "Projects",
+    "metaDescription": "Test automation, manual QA, computer vision and research projects by Md Alamgir Hossain, with case studies.",
+    "lede": "Quality engineering, computer vision and research. Each project states its status, my role and what it was built with.",
+    "filterLabel": "Filter projects by category",
+    "showing": "Showing {count} of {total} projects",
+    "noResults": "No project in this category yet. Choose All projects to see everything."
+  },
+  "caseStudy": {
+    "sections": {
+      "introduction": "Introduction",
+      "problem": "Problem",
+      "objectives": "Objectives",
+      "role": "My role and responsibilities",
+      "architecture": "Architecture",
+      "stack": "Technology",
+      "methodology": "Methodology",
+      "challenges": "Technical challenges",
+      "decisions": "Engineering decisions",
+      "screenshots": "Screenshots",
+      "source": "Source code",
+      "testing": "Testing",
+      "results": "Results",
+      "limitations": "Limitations",
+      "future": "Future development"
+    },
+    "overview": "Overview",
+    "allProjects": "All projects"
+  },
+  "thesis": {
+    "metaTitle": "AI-Based Retail Theft Detection (Master’s Thesis)",
+    "metaDescription": "Master’s thesis by Md Alamgir Hossain: real-time shoplifting detection with YOLO, DeepSORT and 3D-CNNs on edge hardware. Pipeline, research questions, evaluation plan, privacy and ethics.",
+    "kicker": "Master’s thesis",
+    "officialTitle": "Official title",
+    "academicDetails": "Academic details",
+    "motivation": "Motivation and problem",
+    "questions": "Research questions",
+    "pipeline": "Pipeline",
+    "pipelineLede": "Seven stages from a camera stream to a person who decides. Select a stage for details.",
+    "statusLegend": "Status of each stage",
+    "statusDesigned": "Designed",
+    "statusInDevelopment": "In development",
+    "statusImplemented": "Implemented",
+    "statusValidated": "Validated",
+    "technologies": "What each technology does",
+    "evaluation": "Evaluation",
+    "evaluationLede": "The metrics the system will be judged by. Values appear here only once they are measured.",
+    "literature": "Literature review",
+    "dataset": "Dataset challenges",
+    "considerations": "Privacy, ethics and human verification",
+    "limitations": "Limitations",
+    "status": "Current status",
+    "stage": "Stage {n} of {total}"
+  },
+  "research": {
+    "title": "Research",
+    "metaTitle": "Research and Publications",
+    "metaDescription": "Research by Md Alamgir Hossain: an IEEE ICAIBD 2021 paper on social media and the Bangladesh road safety movement, and a master’s thesis on real-time retail theft detection with computer vision.",
+    "lede": "From social media data to computer vision: questions about how people behave, and how to measure it reliably.",
+    "interestsTitle": "Research interests",
+    "interests": [
+      "Computer vision for real-world video",
+      "Multi-object tracking and behaviour recognition",
+      "Deep learning on edge hardware",
+      "Testing and evaluating machine learning systems",
+      "Social media data analysis"
+    ],
+    "publicationsTitle": "Publications",
+    "thesesTitle": "Theses",
+    "mastersThesis": "Master’s thesis",
+    "bachelorsThesis": "Bachelor’s thesis",
+    "ongoingTitle": "Ongoing research",
+    "methodTitle": "Research approach",
+    "method": [
+      "Review the literature to see which methods exist and where they fall short.",
+      "Build the system and design experiments that test it under realistic conditions.",
+      "Evaluate with defined metrics, on stated data and hardware.",
+      "Document the findings, limitations included."
+    ],
+    "profilesTitle": "Profiles",
+    "readThesis": "About the thesis"
+  },
+  "publication": {
+    "authors": "Authors",
+    "venue": "Published in",
+    "conference": "Conference",
+    "year": "Year",
+    "pages": "Pages",
+    "doi": "DOI",
+    "summary": "Summary",
+    "summaryNote": "Summary written for this site. The full abstract is on IEEE Xplore.",
+    "contribution": "Contribution",
+    "keywords": "Keywords",
+    "cite": "Cite this paper",
+    "citationFormat": "Citation format",
+    "copyCitation": "Copy citation",
+    "viewOnIeee": "View on IEEE Xplore",
+    "basedOn": "Based on"
+  },
+  "creative": {
+    "title": "Creative Studio by Alamgir",
+    "metaTitle": "Creative Studio",
+    "metaDescription": "Stories, a co-authored Bengali novel and AI-animated short films by Md Alamgir Hossain (Alamgir Jony).",
+    "lede": "Stories and short films, made with the same attention I give to software.",
+    "worksTitle": "Films and stories",
+    "creditsTitle": "Writing",
+    "watch": "Watch and read",
+    "narration": "Narration",
+    "written": "Written",
+    "originalTitle": "Original title",
+    "translationTitle": "The story in English",
+    "readingTime": "{minutes} min read",
+    "videoNote": "The video loads only when you press play.",
+    "allWorks": "Creative Studio",
+    "credit": "Credits",
+    "videoUnsupported": "Your browser cannot play this video. Download it instead."
+  },
+  "resume": {
+    "title": "Resume",
+    "metaTitle": "Resume",
+    "metaDescription": "Résumé of Md Alamgir Hossain: software QA and test automation, computer vision research, education, certifications, publications and languages. PDF in English and German.",
+    "lede": "The essentials on one page. Download it as a PDF or print it.",
+    "downloadEn": "Download CV (English, PDF)",
+    "downloadDe": "Download CV (German, PDF)",
+    "print": "Print this page",
+    "summaryTitle": "Profile",
+    "experienceTitle": "Experience",
+    "skillsTitle": "Skills",
+    "educationTitle": "Education",
+    "certificationsTitle": "Certifications",
+    "publicationsTitle": "Publications",
+    "languagesTitle": "Languages",
+    "contactTitle": "Contact"
+  },
+  "contact": {
+    "title": "Let’s Build Something Reliable and Intelligent.",
+    "metaTitle": "Contact",
+    "metaDescription": "Contact Md Alamgir Hossain about QA, test automation, computer vision or machine learning roles in Germany from February 2027.",
+    "lede": "Email is the fastest way to reach me, whether it is about a role, research or a collaboration.",
+    "emailTitle": "Email",
+    "profilesTitle": "Profiles",
+    "detailsTitle": "Details",
+    "openMail": "Open in your email app"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "metaTitle": "Privacy Policy",
+    "metaDescription": "How this website handles personal data: static hosting on GitHub Pages, no cookies, no analytics, no tracking."
+  },
+  "insights": {
+    "title": "Engineering Notes",
+    "metaTitle": "Engineering Notes",
+    "metaDescription": "Notes by Md Alamgir Hossain on software testing, test automation, AI quality engineering and computer vision.",
+    "lede": "Notes on testing, automation and machine learning quality.",
+    "published": "Published",
+    "updated": "Updated",
+    "related": "More notes",
+    "allNotes": "All notes"
+  },
+  "footer": {
+    "colophon": "Built with Next.js and TypeScript. Tested with Playwright, Vitest and axe-core on every change.",
+    "source": "Source code",
+    "rights": "All content © {year} Md Alamgir Hossain."
+  },
+  "legacy": {
+    "moved": "This page has moved.",
+    "continue": "Continue to the new page"
+  }
+}

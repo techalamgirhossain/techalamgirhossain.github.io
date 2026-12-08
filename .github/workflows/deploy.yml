@@ -1,37 +1,53 @@
-# Deploys the static export to GitHub Pages on every push to main.
+# Deploys to GitHub Pages after the full CI workflow has passed.
+#
 # In the repository: Settings > Pages > Source = "GitHub Actions".
+# A repository named <user>.github.io is served from the root; any other
+# repository (for example portfolio-v2) is served from /<repository>/ and is
+# built as a no-index preview, so it never competes with the live site.
 name: Deploy to GitHub Pages
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
+
 jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
   build:
+    needs: checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
         with:
-          node-version: 22
+          lfs: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # A repo named <username>.github.io is served from the root. Any other
-      # repo is a project site served from /<repo-name>.
-      - name: Build
+      - name: Build for the Pages address
         run: |
           REPO="${{ github.event.repository.name }}"
           if [[ "$REPO" == *.github.io ]]; then export NEXT_PUBLIC_BASE_PATH=""; else export NEXT_PUBLIC_BASE_PATH="/$REPO"; fi
+          echo "NEXT_PUBLIC_BASE_PATH=$NEXT_PUBLIC_BASE_PATH" >> "$GITHUB_ENV"
           npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - name: Link check on the deployed build
+        run: npm run check:links
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -40,4 +56,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

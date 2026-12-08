@@ -1,6 +1,13 @@
-node_modules
-.next
-out
+node_modules/
+.next/
+out/
+coverage/
+test-results/
+playwright-report/
+reports/lighthouse/*.html
+*.tsbuildinfo
 next-env.d.ts
 .DS_Store
-*.tsbuildinfo
+.env*
+.lighthouseci/
+reports/

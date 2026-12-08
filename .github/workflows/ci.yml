@@ -1,0 +1,133 @@
+# Quality gate for every push and pull request. The deploy workflow calls this
+# same workflow and only publishes when every job here has passed.
+name: CI
+
+on:
+  push:
+    branches-ignore: [main, gh-pages]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, types and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npx vitest run --reporter=default --reporter=junit --outputFile.junit=reports/unit-junit.xml
+      - name: Dependency audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=high
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: unit-test-report
+          path: reports/unit-junit.xml
+
+  build:
+    name: Build and check links
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Production build (static export)
+        run: npm run build
+      - name: Static deployment validation
+        run: |
+          test -f out/index.html
+          test -f out/de/index.html
+          test -f out/404.html
+          test -f out/sitemap.xml
+          test -f out/robots.txt
+          test -f out/.nojekyll
+          test -f out/documents/cv-md-alamgir-hossain-en.pdf
+          test -f out/documents/cv-md-alamgir-hossain-de.pdf
+          if grep -rl "localhost" out --include=*.html; then echo "Build output references localhost"; exit 1; fi
+      - name: Broken-link check (internal)
+        run: npm run check:links
+      - name: External link check (warnings only)
+        continue-on-error: true
+        run: node scripts/check-links.mjs out --external
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: out
+          include-hidden-files: true
+          retention-days: 7
+
+  e2e:
+    name: End-to-end and accessibility tests
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: out
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Playwright (end-to-end, responsive, axe-core)
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            reports/playwright-results.json
+          retention-days: 14
+
+  lighthouse:
+    name: Lighthouse (targets, reported)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: out
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.16.1 autorun
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse
+          path: reports/lighthouse-ci

@@ -1,0 +1,8 @@
+import { pageMetadata } from '@/views/meta';
+import { CreativeView } from '@/views/CreativeView';
+
+export const metadata = pageMetadata('de', 'creative');
+
+export default function Page() {
+  return <CreativeView locale="de" />;
+}
