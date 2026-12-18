@@ -141,15 +141,15 @@ test.describe('projects', () => {
   test('filters by category, updates the count and the URL', async ({ page }) => {
     await page.goto('/projects/');
     const cards = page.getByTestId('project-card');
-    await expect(cards).toHaveCount(4);
+    await expect(cards).toHaveCount(3);
     const research = page.getByTestId('project-filters').locator('[data-filter="research"]');
     await research.click();
     await expect(research).toHaveAttribute('aria-pressed', 'true');
     await expect(page).toHaveURL(/category=research/);
     await expect(cards).toHaveCount(2);
-    await expect(page.getByTestId('project-count')).toHaveText('Showing 2 of 4 projects');
+    await expect(page.getByTestId('project-count')).toHaveText('Showing 2 of 3 projects');
     await page.getByTestId('project-filters').locator('[data-filter="all"]').click();
-    await expect(cards).toHaveCount(4);
+    await expect(cards).toHaveCount(3);
     await expect(page).toHaveURL(/\/projects\/$/);
   });
 
@@ -161,7 +161,7 @@ test.describe('projects', () => {
 
   test('ignores an unknown filter', async ({ page }) => {
     await page.goto('/projects/?category=nonsense');
-    await expect(page.getByTestId('project-card')).toHaveCount(4);
+    await expect(page.getByTestId('project-card')).toHaveCount(3);
   });
 
   test('every project card opens a page with content', async ({ page }) => {
