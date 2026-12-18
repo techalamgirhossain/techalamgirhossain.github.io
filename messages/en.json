@@ -131,7 +131,7 @@
       "lede": "Testing taught me to ask how things fail. Research taught me to measure it. Writing taught me to explain it.",
       "qa": {
         "title": "Software quality engineering",
-        "text": "Test design, manual and automated testing, API checks and defect management, from my first QA role in Dhaka to test automation in Germany.",
+        "text": "Test design, manual and automated testing, API checks and defect management.",
         "items": [
           "Functional testing",
           "Regression testing",
@@ -181,7 +181,7 @@
     },
     "experience": {
       "title": "Experience",
-      "lede": "Quality assurance in Dhaka and Mülheim an der Ruhr, now computer vision research.",
+      "lede": "Quality assurance in Mülheim an der Ruhr, now computer vision research.",
       "all": "Full experience"
     },
     "thesis": {
@@ -214,10 +214,10 @@
   "about": {
     "title": "About",
     "metaTitle": "About Md Alamgir Hossain",
-    "metaDescription": "From manual QA in Dhaka to test automation and computer vision research in Germany: the background, goals and working languages of Md Alamgir Hossain.",
+    "metaDescription": "From software quality assurance and test automation to computer vision research in Germany: the background, goals and working languages of Md Alamgir Hossain.",
     "lede": "Software tester by profession, computer vision researcher by thesis, storyteller by habit.",
     "bio": [
-      "I started as a QA engineer at Luminous Labs in Dhaka, writing and running the test cases that decide whether a release is ready. After a bachelor’s degree in software engineering, with a thesis that later became an IEEE conference paper, I moved to Germany for a master’s degree in Information Engineering and Computer Science at Hochschule Rhein-Waal.",
+      "After a bachelor’s degree in software engineering, with a thesis that later became an IEEE conference paper, I moved to Germany for a master’s degree in Information Engineering and Computer Science at Hochschule Rhein-Waal.",
       "Alongside my studies I worked as a working student in logistics, where checking orders and shipments before they left the building was its own kind of quality control. In 2026 I joined Backpunkt Management IT Solutions as a QA intern and added test automation with Playwright and Selenium, API testing and CI/CD-based test processes.",
       "My master’s thesis, written at the same company, takes me into computer vision: an AI-based video surveillance system that detects shoplifting in real time, built with YOLO, DeepSORT and 3D-CNNs and optimised for edge deployment.",
       "I also write fiction. A co-authored Bengali novel was published in 2020, and the habit of imagining how a story could go wrong turns out to be useful for test design."
@@ -234,7 +234,7 @@
   "experience": {
     "title": "Experience",
     "metaTitle": "Experience",
-    "metaDescription": "Career timeline of Md Alamgir Hossain: computer vision thesis research, QA internship with test automation, manual QA at Luminous Labs, plus education and certifications.",
+    "metaDescription": "Career timeline of Md Alamgir Hossain: computer vision thesis research, QA internship with test automation, working student roles in logistics, plus education and certifications.",
     "lede": "Quality assurance first, computer vision research now. Dates, responsibilities and tools for every role.",
     "engineering": "Engineering and research",
     "other": "Other experience",

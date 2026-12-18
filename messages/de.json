@@ -131,7 +131,7 @@
       "lede": "Das Testen hat mich gelehrt zu fragen, wie Dinge versagen. Die Forschung, es zu messen. Das Schreiben, es zu erklären.",
       "qa": {
         "title": "Software-Qualitätssicherung",
-        "text": "Testdesign, manuelle und automatisierte Tests, API-Prüfungen und Defektmanagement, von meiner ersten QA-Stelle in Dhaka bis zur Testautomatisierung in Deutschland.",
+        "text": "Testdesign, manuelle und automatisierte Tests, API-Prüfungen und Defektmanagement.",
         "items": [
           "Funktionstests",
           "Regressionstests",
@@ -181,7 +181,7 @@
     },
     "experience": {
       "title": "Erfahrung",
-      "lede": "Qualitätssicherung in Dhaka und Mülheim an der Ruhr, jetzt Forschung in Computer Vision.",
+      "lede": "Qualitätssicherung in Mülheim an der Ruhr, jetzt Forschung in Computer Vision.",
       "all": "Gesamte Erfahrung"
     },
     "thesis": {
@@ -214,10 +214,10 @@
   "about": {
     "title": "Über mich",
     "metaTitle": "Über Md Alamgir Hossain",
-    "metaDescription": "Von manueller QA in Dhaka zu Testautomatisierung und Computer-Vision-Forschung in Deutschland: Werdegang, Ziele und Arbeitssprachen von Md Alamgir Hossain.",
+    "metaDescription": "Von Software-Qualitätssicherung und Testautomatisierung zur Computer-Vision-Forschung in Deutschland: Werdegang, Ziele und Arbeitssprachen von Md Alamgir Hossain.",
     "lede": "Softwaretester von Beruf, Computer-Vision-Forscher in der Masterarbeit, Geschichtenerzähler aus Gewohnheit.",
     "bio": [
-      "Angefangen habe ich als QA Engineer bei Luminous Labs in Dhaka, wo ich die Testfälle geschrieben und ausgeführt habe, die entscheiden, ob ein Release fertig ist. Nach einem Bachelor in Software Engineering, dessen Abschlussarbeit später zu einem IEEE-Konferenzbeitrag wurde, bin ich für den Master in Information Engineering and Computer Science an der Hochschule Rhein-Waal nach Deutschland gekommen.",
+      "Nach einem Bachelor in Software Engineering, dessen Abschlussarbeit später zu einem IEEE-Konferenzbeitrag wurde, bin ich für den Master in Information Engineering and Computer Science an der Hochschule Rhein-Waal nach Deutschland gekommen.",
       "Neben dem Studium habe ich als Werkstudent in der Logistik gearbeitet, wo die Prüfung von Aufträgen und Sendungen vor dem Versand eine eigene Form der Qualitätskontrolle war. 2026 kam ich als QA-Praktikant zu Backpunkt Management IT Solutions und habe dort Testautomatisierung mit Playwright und Selenium, API-Tests und CI/CD-basierte Testprozesse hinzugenommen.",
       "Meine Masterarbeit im selben Unternehmen führt mich in die Computer Vision: ein KI-basiertes Videoüberwachungssystem, das Ladendiebstahl in Echtzeit erkennt, entwickelt mit YOLO, DeepSORT und 3D-CNNs und für den Einsatz auf Edge-Geräten optimiert.",
       "Außerdem schreibe ich Belletristik. 2020 erschien ein bengalischer Roman, an dem ich als Mitautor beteiligt war. Die Gewohnheit, mir vorzustellen, wie eine Geschichte schiefgehen könnte, hilft mir auch beim Testdesign."
@@ -234,7 +234,7 @@
   "experience": {
     "title": "Erfahrung",
     "metaTitle": "Erfahrung",
-    "metaDescription": "Beruflicher Werdegang von Md Alamgir Hossain: Masterarbeit in Computer Vision, QA-Praktikum mit Testautomatisierung, manuelle QA bei Luminous Labs sowie Ausbildung und Zertifizierungen.",
+    "metaDescription": "Beruflicher Werdegang von Md Alamgir Hossain: Masterarbeit in Computer Vision, QA-Praktikum mit Testautomatisierung, Werkstudententätigkeiten in der Logistik sowie Ausbildung und Zertifizierungen.",
     "lede": "Zuerst Qualitätssicherung, jetzt Forschung in Computer Vision. Zeiträume, Aufgaben und Werkzeuge zu jeder Stelle.",
     "engineering": "Engineering und Forschung",
     "other": "Weitere Erfahrung",

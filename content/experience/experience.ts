@@ -72,35 +72,6 @@ export const experience: ExperienceEntry[] = [
     relatedProject: 'web-app-test-automation',
   },
   {
-    id: 'luminous-labs',
-    role: { en: 'Software Engineer (QA)', de: 'Software Engineer (QA)' },
-    organization: 'Luminous Labs',
-    location: { en: 'Dhaka, Bangladesh', de: 'Dhaka, Bangladesch' },
-    start: '2019-01',
-    end: '2020-03',
-    kind: 'employment',
-    track: 'engineering',
-    summary: {
-      en: 'Manual testing, test planning and QA documentation for product releases.',
-      de: 'Manuelle Tests, Testplanung und QA-Dokumentation für Produkt-Releases.',
-    },
-    responsibilities: {
-      en: [
-        'Designed and executed manual test cases to validate functionality, requirements and quality.',
-        'Contributed to test planning, test design and review sessions to improve coverage and reduce risk.',
-        'Maintained test documentation and quality standards.',
-      ],
-      de: [
-        'Entwurf und Ausführung manueller Testfälle zur Validierung von Funktionalität, Anforderungen und Qualität.',
-        'Mitarbeit an Testplanung, Testdesign und Reviews, um die Testabdeckung zu verbessern und Risiken zu senken.',
-        'Pflege der Testdokumentation und der Qualitätsstandards.',
-      ],
-    },
-    technologies: ['Test planning', 'Test case design', 'Manual testing', 'QA documentation'],
-    achievements: { en: [], de: [] },
-    relatedProject: 'manual-qa-luminous-labs',
-  },
-  {
     id: 'mhh-intralogistics',
     role: { en: 'Working Student, Intralogistics', de: 'Werkstudent, Intralogistik' },
     organization: 'Mülheimer Handel Haustechnik GmbH & Co. KG',

@@ -13,7 +13,6 @@ const paths = [
   '/projects/',
   '/projects/shoplifting-detection/',
   '/projects/web-app-test-automation/',
-  '/projects/manual-qa-luminous-labs/',
   '/research/',
   '/research/movement-stimulation-through-social-media/',
   '/creative/',

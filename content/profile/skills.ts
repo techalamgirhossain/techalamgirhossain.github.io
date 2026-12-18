@@ -17,8 +17,8 @@ export const skillGroups: SkillGroup[] = [
     title: { en: 'Software quality assurance', de: 'Software-Qualitätssicherung' },
     accent: 'qa',
     skills: [
-      { name: { en: 'Test planning', de: 'Testplanung' }, context: 'professional', projects: ['manual-qa-luminous-labs'] },
-      { name: { en: 'Test case design', de: 'Testfallentwurf' }, context: 'professional', projects: ['manual-qa-luminous-labs', 'web-app-test-automation'] },
+      { name: { en: 'Test planning', de: 'Testplanung' }, context: 'professional' },
+      { name: { en: 'Test case design', de: 'Testfallentwurf' }, context: 'professional', projects: ['web-app-test-automation'] },
       { name: { en: 'Functional testing', de: 'Funktionstests' }, context: 'professional', projects: ['web-app-test-automation'] },
       { name: { en: 'Regression testing', de: 'Regressionstests' }, context: 'professional', projects: ['web-app-test-automation'] },
       { name: { en: 'Exploratory testing', de: 'Exploratives Testen' } },
