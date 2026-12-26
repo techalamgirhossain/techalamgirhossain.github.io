@@ -7,22 +7,33 @@ through `@theme inline` (`bg-bg`, `text-muted`, `border-line`, `text-qa` …).
 
 | Token | Dark | Light | Use |
 |---|---|---|---|
-| `--bg` | #080D16 | #FFFFFF | Page background |
-| `--bg-2` | #0F172A | #F8FAFC | Alternate bands, footer |
-| `--surface` | #131E30 | #FFFFFF | Cards (elevated surface) |
-| `--card` | #162235 | #F1F5F9 | Chips, hover fills |
-| `--fg` | #F8FAFC | #0F172A | Primary text |
-| `--muted` | #94A3B8 | #475569 | Secondary text |
-| `--line` | #253247 | #E2E8F0 | Borders |
-| `--qa` | #60A5FA | #2563EB | Quality engineering, primary actions, focus |
-| `--ai` | #A78BFA | #7C3AED | Artificial intelligence, the thesis |
-| `--research` | #2DD4BF | #0F766E | Research, publications |
-| `--creative` | #F59E0B | #B45309 | Creative Studio |
+| `--bg` | #130003 | #FFFFFF | Page background |
+| `--bg-2` | #1C0005 | #FFF6F6 | Alternate bands, footer |
+| `--surface` | #250008 | #FFFFFF | Cards (elevated surface) |
+| `--card` | #32000B | #FFECEE | Chips, hover fills |
+| `--fg` | #FFF5F5 | #240006 | Primary text |
+| `--muted` | #E2ABB0 | #6E4449 | Secondary text |
+| `--line` | #4D0A14 | #F6D6D9 | Borders |
+| `--neon` | #FF1928 | #FF1928 | The brand red: large display type and light only |
+| `--qa` | #FF3D4B | #DC0A1E | Quality engineering, primary actions, focus |
+| `--ai` | #FF858D | #960014 | Artificial intelligence, the thesis |
+| `--research` | #FFB3B8 | #7D1F2B | Research, publications |
+| `--creative` | #FF7FB0 | #C0195A | Creative Studio |
+| `--sea` | #8C000E | #DC0A1E | The water: credentials band, contact section |
 
-The light creative accent (#B45309) is not in the brief; it was chosen so
-amber text passes 4.5:1 on white. Each accent belongs to one pillar and is
-used only there. All text and control colours pass WCAG AA in both themes
-(checked by axe on every page).
+Neon red (#FF1928) reaches only 3.8:1 on white, so it is used for large type.
+Small text and buttons use `--qa`, which passes 4.5:1. The four accents belong
+to one red family and each stays with its own pillar; they are never the only
+way to tell two things apart. All text and control colours pass WCAG AA in
+both themes (checked by axe on every page).
+
+## Water
+
+`Waterline` (three drifting wave sheets) and `LightRays` live in
+`components/sections/Sea.tsx`. `.sea` re-maps the colour tokens for a section in
+the red water (white type), `.deep` does the same for the dark red thesis
+section in both themes. The hero spark falls once every nine seconds on large
+screens. All of it is CSS and rests with reduced motion.
 
 ## Type
 

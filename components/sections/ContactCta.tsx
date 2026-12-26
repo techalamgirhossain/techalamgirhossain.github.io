@@ -1,5 +1,6 @@
 import { Mail } from 'lucide-react';
 import { contact } from '@/content/profile/profile';
+import { LightRays, Waterline } from '@/components/sections/Sea';
 import { CopyButton } from '@/components/interactive/CopyButton';
 import type { Locale } from '@/lib/i18n/config';
 import { getMessages } from '@/lib/i18n/messages';
@@ -7,9 +8,11 @@ import { getMessages } from '@/lib/i18n/messages';
 export function ContactCta({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
   return (
-    <section aria-labelledby="contact-cta-title" className="section relative overflow-hidden border-t border-line">
-      <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-      <div className="container-page relative">
+    <section aria-labelledby="contact-cta-title" className="relative">
+      <Waterline className="relative" />
+      <div className="sea relative overflow-hidden pb-[clamp(4rem,9vw,8rem)] pt-10">
+        <LightRays />
+        <div className="container-page relative">
         <h2 id="contact-cta-title" className="display-lg max-w-4xl">
           {t.contactCta.title}
         </h2>
@@ -29,6 +32,7 @@ export function ContactCta({ locale }: { locale: Locale }) {
           />
         </div>
         <p className="mt-6 font-mono text-sm text-muted">{contact.email}</p>
+        </div>
       </div>
     </section>
   );

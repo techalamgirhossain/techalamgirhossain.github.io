@@ -10,6 +10,7 @@ import { PipelineStrip } from '@/components/research/PipelineStrip';
 import { PublicationEntry } from '@/components/research/PublicationEntry';
 import { ContactCta } from '@/components/sections/ContactCta';
 import { HeroBackground } from '@/components/sections/HeroBackground';
+import { LightRays } from '@/components/sections/Sea';
 import { Portrait } from '@/components/sections/Portrait';
 import { SkillLegend, SkillMatrix } from '@/components/sections/SkillMatrix';
 import { ExternalLink } from '@/components/ui/ExternalLink';
@@ -34,13 +35,13 @@ export function HomeView({ locale }: { locale: Locale }) {
       {/* 1. Hero */}
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
         <HeroBackground />
-        <div className="container-page grid-12 relative min-h-[calc(100svh-4rem)] content-center gap-y-12 py-12 md:py-16 lg:min-h-[min(calc(100svh-4rem),920px)]">
+        <div className="container-page grid-12 relative min-h-[calc(100svh-4rem)] content-center gap-y-12 pb-32 pt-12 md:pb-40 md:pt-16 lg:min-h-[min(calc(100svh-4rem),920px)]">
           <div className="col-span-4 md:col-span-12 lg:col-span-8 lg:self-center">
             <h1 id="hero-title">
               <span className="block font-display text-xl font-semibold tracking-tight text-fg md:text-2xl">{profile.name}</span>
               <span lang="en" className="display-xl mt-5 block">
                 <span className="block">{profile.statement[0]}</span>
-                <span className="block">{profile.statement[1]}</span>
+                <span className="block text-[color:var(--neon)]">{profile.statement[1]}</span>
               </span>
             </h1>
             <p className="mt-7 flex flex-col gap-1 font-display text-lg font-medium text-fg md:text-xl">
@@ -95,7 +96,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         </div>
         <a
           href="#credentials"
-          className="no-print absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-muted hover:text-fg [@media(min-height:760px)]:lg:flex"
+          className="no-print absolute bottom-32 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-muted hover:text-fg [@media(min-height:760px)]:lg:flex"
         >
           {t.home.scroll}
           <span aria-hidden="true" className="h-8 w-px bg-gradient-to-b from-muted to-transparent" />
@@ -103,7 +104,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       {/* 2. Credibility */}
-      <section id="credentials" aria-label={t.home.credibilityLabel} className="border-y border-line bg-bg-2">
+      <section id="credentials" aria-label={t.home.credibilityLabel} className="sea">
         <ul className="container-page grid gap-px py-0 sm:grid-cols-2 lg:grid-cols-5" data-testid="credibility">
           {[
             { icon: Award, text: t.home.credibility.istqb, accent: 'qa' },
@@ -169,8 +170,8 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       {/* 6. Flagship research */}
-      <section aria-labelledby="thesis-title" className="section relative overflow-hidden border-t border-line">
-        <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]" />
+      <section aria-labelledby="thesis-title" className="deep section relative overflow-hidden">
+        <LightRays />
         <div className="container-page relative">
           <p className="kicker flex items-center gap-2.5">
             <span aria-hidden="true" className="h-2 w-2 bg-ai" />

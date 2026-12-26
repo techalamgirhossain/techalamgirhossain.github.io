@@ -132,7 +132,7 @@ test.describe('theme', () => {
     const page = await context.newPage();
     await page.goto('/');
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe('rgb(8, 13, 22)');
+    expect(bg).toBe('rgb(19, 0, 3)');
     await context.close();
   });
 });

@@ -4,9 +4,11 @@
  * Idea:      the detection frame. A computer-vision bounding box (four corner
  *            brackets) is the one recurring mark: it locks onto the portrait,
  *            outlines keyboard focus and frames cards on hover.
- * Colour:    deep navy grounds with four pillar accents (quality blue, AI
- *            violet, research teal, creative amber), each used for its own
- *            pillar only.
+ * Colour:    neon red water. White above the surface, red-black below it,
+ *            with four accents from the same family (quality neon red, AI
+ *            crimson, research wine, creative rose), each used for its own
+ *            pillar only. `.sea` and `.deep` re-map the tokens for a section
+ *            that sits in the water.
  * Type:      Space Grotesk for display, Inter for reading, JetBrains Mono for
  *            code, pipeline stages and track labels.
  * Layout:    12-column grid, max 1440px, left-aligned editorial text.
@@ -20,63 +22,82 @@
 :root {
   color-scheme: light;
   --bg: #ffffff;
-  --bg-2: #f8fafc;
+  --bg-2: #fff6f6;
   --surface: #ffffff;
-  --card: #f1f5f9;
-  --fg: #0f172a;
-  --muted: #475569;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
-  --qa: #2563eb;
-  --ai: #7c3aed;
-  --research: #0f766e;
-  --creative: #b45309;
+  --card: #ffecee;
+  --fg: #240006;
+  --muted: #6e4449;
+  --line: #f6d6d9;
+  --line-strong: #e6a8ae;
+  --qa: #dc0a1e;
+  --ai: #960014;
+  --research: #7d1f2b;
+  --creative: #c0195a;
   --on-accent: #ffffff;
-  --grid-line: rgb(15 23 42 / 0.06);
-  --shadow-lift: 0 1px 0 rgb(15 23 42 / 0.04), 0 18px 40px -24px rgb(15 23 42 / 0.25);
-  --portrait-ring: #0f172a;
+  --grid-line: rgb(220 10 30 / 0.07);
+  --shadow-lift: 0 1px 0 rgb(150 0 20 / 0.04), 0 18px 40px -24px rgb(200 0 25 / 0.35);
+  --portrait-ring: #dc0a1e;
+  --sea: #dc0a1e;
+  --sea-mid: #ff4350;
+  --sea-back: #ffb3b8;
+  --neon-glow: rgb(255 25 40 / 0.28);
+  --neon: #ff1928;
+  --horizon: #ffe3e5;
 }
 
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+.deep {
   color-scheme: dark;
-  --bg: #080d16;
-  --bg-2: #0f172a;
-  --surface: #131e30;
-  --card: #162235;
-  --fg: #f8fafc;
-  --muted: #94a3b8;
-  --line: #253247;
-  --line-strong: #334560;
-  --qa: #60a5fa;
-  --ai: #a78bfa;
-  --research: #2dd4bf;
-  --creative: #f59e0b;
-  --on-accent: #080d16;
-  --grid-line: rgb(148 163 184 / 0.07);
+  --bg: #130003;
+  --bg-2: #1c0005;
+  --surface: #250008;
+  --card: #32000b;
+  --fg: #fff5f5;
+  --muted: #e2abb0;
+  --line: #4d0a14;
+  --line-strong: #86202c;
+  --qa: #ff3d4b;
+  --ai: #ff858d;
+  --research: #ffb3b8;
+  --creative: #ff7fb0;
+  --on-accent: #130003;
+  --grid-line: rgb(255 77 90 / 0.08);
   --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.03), 0 24px 48px -28px rgb(0 0 0 / 0.8);
-  --portrait-ring: #60a5fa;
+  --portrait-ring: #ff3d4b;
+  --sea: #8c000e;
+  --sea-mid: #c40a1c;
+  --sea-back: #ff1928;
+  --neon-glow: rgb(255 25 40 / 0.5);
+  --neon: #ff1928;
+  --horizon: #3a0009;
 }
 
 /* Without JavaScript the system setting decides. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --bg: #080d16;
-    --bg-2: #0f172a;
-    --surface: #131e30;
-    --card: #162235;
-    --fg: #f8fafc;
-    --muted: #94a3b8;
-    --line: #253247;
-    --line-strong: #334560;
-    --qa: #60a5fa;
-    --ai: #a78bfa;
-    --research: #2dd4bf;
-    --creative: #f59e0b;
-    --on-accent: #080d16;
-    --grid-line: rgb(148 163 184 / 0.07);
+    --bg: #130003;
+    --bg-2: #1c0005;
+    --surface: #250008;
+    --card: #32000b;
+    --fg: #fff5f5;
+    --muted: #e2abb0;
+    --line: #4d0a14;
+    --line-strong: #86202c;
+    --qa: #ff3d4b;
+    --ai: #ff858d;
+    --research: #ffb3b8;
+    --creative: #ff7fb0;
+    --on-accent: #130003;
+    --grid-line: rgb(255 77 90 / 0.08);
     --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.03), 0 24px 48px -28px rgb(0 0 0 / 0.8);
-    --portrait-ring: #60a5fa;
+    --portrait-ring: #ff3d4b;
+    --sea: #8c000e;
+    --sea-mid: #c40a1c;
+    --sea-back: #ff1928;
+    --neon-glow: rgb(255 25 40 / 0.5);
+    --neon: #ff1928;
+  --horizon: #3a0009;
   }
 }
 
@@ -279,8 +300,12 @@
     background: var(--qa);
     color: var(--on-accent);
   }
+  .btn-primary {
+    box-shadow: 0 0 0 0 transparent, 0 10px 30px -10px var(--neon-glow);
+  }
   .btn-primary:hover {
-    background: color-mix(in oklab, var(--qa) 86%, var(--fg));
+    background: color-mix(in oklab, var(--qa) 88%, var(--on-accent));
+    box-shadow: 0 12px 38px -8px var(--neon-glow);
   }
   .btn-ghost {
     border: 1px solid var(--line-strong);
@@ -376,6 +401,106 @@
       linear-gradient(var(--grid-line) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 48px 48px;
+  }
+
+  /* A section under the surface: white type on neon red water. */
+  .sea {
+    --fg: #ffffff;
+    --muted: #fff1f2;
+    --line: rgb(255 255 255 / 0.32);
+    --line-strong: rgb(255 255 255 / 0.7);
+    --qa: #ffffff;
+    --ai: #ffffff;
+    --research: #ffffff;
+    --creative: #ffffff;
+    --on-accent: #a80012;
+    --grid-line: rgb(255 255 255 / 0.06);
+    background: var(--sea);
+    color: var(--fg);
+  }
+  .deep {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .hero-sky {
+    background: linear-gradient(to bottom, transparent 45%, var(--horizon));
+  }
+
+  .waterline {
+    height: clamp(64px, 9vw, 120px);
+    overflow: hidden;
+  }
+  .wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 200%;
+    height: 100%;
+  }
+  .wave-back {
+    fill: var(--sea-back);
+    animation: swell 26s linear infinite;
+  }
+  .wave-mid {
+    fill: var(--sea-mid);
+    animation: swell 19s linear infinite reverse;
+  }
+  .wave-front {
+    fill: var(--sea);
+    animation: swell 13s linear infinite;
+  }
+
+  .light-rays {
+    background: repeating-conic-gradient(
+      from 158deg at 62% -30%,
+      transparent 0deg,
+      rgb(255 60 70 / 0.16) 2.5deg,
+      transparent 6deg,
+      transparent 9deg
+    );
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+  }
+
+  .spark-lane {
+    position: absolute;
+    top: 0;
+    bottom: 58px;
+    left: 64%;
+    width: 0;
+  }
+  .spark {
+    position: absolute;
+    left: -6px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #ff1928;
+    box-shadow: 0 0 18px 6px rgb(255 25 40 / 0.55), 0 0 60px 18px rgb(255 25 40 / 0.25);
+    opacity: 0;
+    animation: spark-fall 9s cubic-bezier(0.6, 0, 0.9, 0.5) 1.2s infinite;
+  }
+  .spark::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    bottom: 8px;
+    width: 4px;
+    height: 110px;
+    border-radius: 4px;
+    background: linear-gradient(to top, rgb(255 25 40 / 0.7), transparent);
+  }
+  .ripple {
+    position: absolute;
+    bottom: -8px;
+    left: -90px;
+    width: 180px;
+    height: 26px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    opacity: 0;
+    animation: ripple 9s ease-out 1.2s infinite;
   }
 
   .hairline {
@@ -516,12 +641,44 @@
   }
 }
 
-@keyframes drift {
-  from {
-    stroke-dashoffset: 0;
-  }
+@keyframes swell {
   to {
-    stroke-dashoffset: -400;
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spark-fall {
+  0% {
+    top: -4%;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  24% {
+    top: 100%;
+    opacity: 1;
+  }
+  25%,
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes ripple {
+  0%,
+  24% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.9;
+  }
+  42%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
   }
 }
 
@@ -535,9 +692,6 @@
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: trace 1400ms var(--ease-out-soft) 400ms forwards;
-}
-.animate-drift {
-  animation: drift 40s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -560,17 +714,21 @@
     margin: 14mm 14mm 16mm;
   }
   :root,
-  :root[data-theme='dark'] {
+  :root[data-theme='dark'],
+  .deep,
+  .sea {
     --bg: #ffffff;
     --bg-2: #ffffff;
     --surface: #ffffff;
     --card: #ffffff;
-    --fg: #0f172a;
-    --muted: #334155;
-    --line: #cbd5e1;
-    --qa: #1d4ed8;
-    --ai: #6d28d9;
-    --research: #0f766e;
+    --fg: #240006;
+    --muted: #6e4449;
+    --line: #e6a8ae;
+    --qa: #b00016;
+    --ai: #960014;
+    --research: #7d1f2b;
+    --creative: #a3134b;
+    --sea: #ffffff;
     color-scheme: light;
   }
   body {
