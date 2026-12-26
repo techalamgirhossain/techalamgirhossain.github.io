@@ -110,7 +110,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             { icon: Award, text: t.home.credibility.istqb, accent: 'qa' },
             { icon: BookOpenText, text: t.home.credibility.ieee, accent: 'research' },
             { icon: GraduationCap, text: t.home.credibility.masters, accent: 'research' },
-            { icon: Globe2, text: t.home.credibility.international, accent: 'qa' },
+            { icon: Globe2, text: t.home.credibility.germany, accent: 'qa' },
             { icon: ScanSearch, text: t.home.credibility.research, accent: 'ai' },
           ].map(({ icon: Icon, text, accent }) => (
             <li key={text} className="flex items-start gap-3 py-6 text-[0.9375rem] leading-snug lg:border-l lg:border-line lg:px-5 lg:first:border-l-0 lg:first:pl-0">
