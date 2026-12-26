@@ -7,8 +7,8 @@
  * Colour:    neon red water. White above the surface, red-black below it,
  *            with four accents from the same family (quality neon red, AI
  *            crimson, research wine, creative rose), each used for its own
- *            pillar only. `.sea` and `.deep` re-map the tokens for a section
- *            that sits in the water.
+ *            pillar only. `.sea` re-maps the tokens for a section that
+ *            sits in the water.
  * Type:      Space Grotesk for display, Inter for reading, JetBrains Mono for
  *            code, pipeline stages and track labels.
  * Layout:    12-column grid, max 1440px, left-aligned editorial text.
@@ -45,8 +45,7 @@
   --horizon: #ffe3e5;
 }
 
-:root[data-theme='dark'],
-.deep {
+:root[data-theme='dark'] {
   color-scheme: dark;
   --bg: #130003;
   --bg-2: #1c0005;
@@ -404,7 +403,15 @@
   }
 
   /* A section under the surface: white type on neon red water. */
+  :root[data-theme='dark'] .sea {
+    --surface: #6e000b;
+    --card: #6e000b;
+  }
   .sea {
+    --bg: #a80012;
+    --bg-2: #a80012;
+    --surface: #b40014;
+    --card: #a80012;
     --fg: #ffffff;
     --muted: #fff1f2;
     --line: rgb(255 255 255 / 0.32);
@@ -416,10 +423,6 @@
     --on-accent: #a80012;
     --grid-line: rgb(255 255 255 / 0.06);
     background: var(--sea);
-    color: var(--fg);
-  }
-  .deep {
-    background: var(--bg);
     color: var(--fg);
   }
 
@@ -715,7 +718,6 @@
   }
   :root,
   :root[data-theme='dark'],
-  .deep,
   .sea {
     --bg: #ffffff;
     --bg-2: #ffffff;

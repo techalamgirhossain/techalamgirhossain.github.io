@@ -10,7 +10,7 @@ import { PipelineStrip } from '@/components/research/PipelineStrip';
 import { PublicationEntry } from '@/components/research/PublicationEntry';
 import { ContactCta } from '@/components/sections/ContactCta';
 import { HeroBackground } from '@/components/sections/HeroBackground';
-import { LightRays } from '@/components/sections/Sea';
+import { LightRays, Waterline } from '@/components/sections/Sea';
 import { Portrait } from '@/components/sections/Portrait';
 import { SkillLegend, SkillMatrix } from '@/components/sections/SkillMatrix';
 import { ExternalLink } from '@/components/ui/ExternalLink';
@@ -170,8 +170,10 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       {/* 6. Flagship research */}
-      <section aria-labelledby="thesis-title" className="deep section relative overflow-hidden">
-        <LightRays />
+      <section aria-labelledby="thesis-title" className="relative bg-bg-2">
+        <Waterline className="relative" />
+        <div className="sea relative overflow-hidden pb-[clamp(4rem,9vw,8rem)] pt-10">
+          <LightRays />
         <div className="container-page relative">
           <p className="kicker flex items-center gap-2.5">
             <span aria-hidden="true" className="h-2 w-2 bg-ai" />
@@ -202,6 +204,7 @@ export function HomeView({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </div>
+        </div>
         </div>
       </section>
 

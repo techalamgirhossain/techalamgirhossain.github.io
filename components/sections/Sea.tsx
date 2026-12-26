@@ -19,7 +19,7 @@ export function Waterline({ className = '' }: { className?: string }) {
   );
 }
 
-/** Rays of light falling through water. Used on the deep red sections. */
+/** Rays of light falling through water. Used in the red water sections. */
 export function LightRays() {
   return <div aria-hidden="true" className="light-rays pointer-events-none absolute inset-0" />;
 }

@@ -19,7 +19,7 @@ through `@theme inline` (`bg-bg`, `text-muted`, `border-line`, `text-qa` …).
 | `--ai` | #FF858D | #960014 | Artificial intelligence, the thesis |
 | `--research` | #FFB3B8 | #7D1F2B | Research, publications |
 | `--creative` | #FF7FB0 | #C0195A | Creative Studio |
-| `--sea` | #8C000E | #DC0A1E | The water: credentials band, contact section |
+| `--sea` | #8C000E | #DC0A1E | The water: credentials, thesis, contact |
 
 Neon red (#FF1928) reaches only 3.8:1 on white, so it is used for large type.
 Small text and buttons use `--qa`, which passes 4.5:1. The four accents belong
@@ -30,9 +30,8 @@ both themes (checked by axe on every page).
 ## Water
 
 `Waterline` (three drifting wave sheets) and `LightRays` live in
-`components/sections/Sea.tsx`. `.sea` re-maps the colour tokens for a section in
-the red water (white type), `.deep` does the same for the dark red thesis
-section in both themes. The hero spark falls once every nine seconds on large
+`components/sections/Sea.tsx`. `.sea` re-maps the colour tokens for a section in the
+red water (white type): credentials, thesis and contact. The hero spark falls once every nine seconds on large
 screens. All of it is CSS and rests with reduced motion.
 
 ## Type
